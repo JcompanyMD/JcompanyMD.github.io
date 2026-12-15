@@ -588,9 +588,34 @@
   @media (prefers-color-scheme: dark) {
     .tag-status.done { color: #4ade80; }
   }
+  .tag-status.recv {
+    background: rgba(31, 158, 216, 0.16);
+    color: var(--cyan);
+    font-weight: 800;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tag-status.recv { color: var(--cyan); }
+  }
   .comment-author {
     font-weight: 800;
     font-size: 0.92rem;
+  }
+  .comment-author.private {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--muted);
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .comment-author.private .lock-note {
+    font-weight: 600;
+    opacity: 0.78;
+    font-size: 0.74rem;
   }
   .comment-time {
     font-size: 0.75rem;
@@ -899,13 +924,14 @@
           <button type="button" class="cat-chip" data-cat="장비 판매·매입" onclick="selectCat(this)">🏥 장비 판매·매입</button>
           <button type="button" class="cat-chip" data-cat="일반 질문" onclick="selectCat(this)">💬 일반 질문</button>
         </div>
+        <div class="privacy-note" data-i18n="boardPrivacy">🔒 병원명·연락처는 <b>공개 목록에 표시되지 않으며</b>, 관리자(<b>sjc0468@naver.com</b>)에게만 메일로 전달됩니다.</div>
         <div class="form-row-2">
           <input class="inp" id="inq-name" type="text" placeholder="병원명 또는 성함 (예: 서울 ○○병원)" />
           <input class="inp" id="inq-contact" type="text" placeholder="연락처 또는 지역 (예: 010-0000-0000 · 부산)" />
         </div>
         <textarea class="txt" id="inq-body" placeholder="장비 모델명(캐논/도시바/필립스 CT·MRI)과 증상이나 궁금한 점을 댓글처럼 편하게 남겨 주세요."></textarea>
         <div class="board-submit-row">
-          <span class="board-hint" data-i18n="boardHint">등록하면 방금 적은 내용이 메일로 보낼 수 있게 정리됩니다.</span>
+          <span class="board-hint" data-i18n="boardHint">등록하면 메일 보내기 창이 열립니다. 병원명·연락처는 관리자에게만 전달됩니다.</span>
           <button type="button" class="btn-submit" onclick="submitInquiry()" data-i18n="boardSubmit">문의 등록하기</button>
         </div>
       </div>
@@ -926,7 +952,8 @@
       </div>
 
       <p class="board-notice">
-        등록한 글은 <b>이 브라우저에만</b> 남습니다(방문자끼리 공유되지 않음).
+        목록에는 <b>분류 · 접수/문의 상태 · 세부 내용</b>만 표시되고, <b>병원명과 연락처는 표시되지 않습니다</b>
+        (관리자 <b>sjc0468@naver.com</b>에게만 메일로 전달). 등록한 글은 <b>이 브라우저에만</b> 남습니다.
         실제 접수는 위 <b>메일 보내기</b>나 전화로 전달되며, 접수된 문의는 신지철 대표가 직접 확인합니다.
       </p>
 
@@ -1020,8 +1047,16 @@ const dict = {
     callNow: "전화 걸기",
     mailNow: "이메일 보내기",
     boardTitle: "수리 접수 · 질문 게시판",
-    boardHint: "등록하면 방금 적은 내용이 메일로 보낼 수 있게 정리됩니다.",
-    boardSubmit: "문의 등록하기"
+    boardHint: "등록하면 메일 보내기 창이 열립니다. 병원명·연락처는 관리자에게만 전달됩니다.",
+    boardSubmit: "문의 등록하기",
+    boardPrivacy: "🔒 병원명·연락처는 <b>공개 목록에 표시되지 않으며</b>, 관리자(<b>sjc0468@naver.com</b>)에게만 메일로 전달됩니다.",
+    listPrivate: "병원명 · 연락처 비공개",
+    listPrivateNote: "(관리자 확인용)",
+    statusRecv: "접수합니다",
+    statusInq: "문의합니다",
+    sampleNote: "아래 두 건은 게시판 사용 예시입니다.",
+    emptyNote: "해당 분류에 등록된 문의가 아직 없습니다.",
+    sampleTime: "예시 글"
   },
   en: {
     eyebrow: "CT · MRI SPECIALIST · CANON · TOSHIBA · PHILIPS",
@@ -1071,8 +1106,16 @@ const dict = {
     p5t: "Follow-Up", p5d: "Ongoing reliability care",
     ctTitle: "Need Canon, Toshiba or Philips CT/MRI Service?",
     boardTitle: "Repair Request & Q&A Board",
-    boardHint: "Write your request — we'll turn it into an email you can send us.",
+    boardHint: "Posting opens an email you can send us. Hospital name and contact details go only to the administrator.",
     boardSubmit: "Create Email",
+    boardPrivacy: "🔒 Hospital name and contact details are <b>not shown in the public list</b> — they are sent only to the administrator (<b>sjc0468@naver.com</b>).",
+    listPrivate: "Hospital name & contact hidden",
+    listPrivateNote: "(administrator only)",
+    statusRecv: "Request received",
+    statusInq: "Inquiry",
+    sampleNote: "The two posts below are examples.",
+    emptyNote: "No posts in this category yet.",
+    sampleTime: "Sample",
     ctDesc: "Contact CEO Jicheol Shin directly for fast technical consultation.",
     ceo: "Jicheol Shin, CEO",
     branches: "Branches: Seoul · Busan · Jeonju",
@@ -1081,20 +1124,40 @@ const dict = {
   }
 };
 
+let currentLang = "ko";
+
+function t(key) {
+  const d = dict[currentLang] || dict.ko;
+  return d[key] || dict.ko[key] || key;
+}
+
 function setLang(lang) {
   document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
   document.getElementById("btn-en").classList.toggle("active", lang === "en");
-  const d = dict[lang];
+  currentLang = dict[lang] ? lang : "ko";
+  const d = dict[currentLang];
   document.querySelectorAll("[data-i18n]").forEach(el => {
     const k = el.getAttribute("data-i18n");
     if (d[k]) el.innerHTML = d[k];
   });
+  renderBoard();
 }
 
 let currentCat = "수리 접수";
 let currentFilter = "전체";
 const PREFIX = "jcmd_inq_";
 const CONTACT_EMAIL = "sjc0468@naver.com";
+
+const CAT_EN = {
+  "수리 접수": "Repair request",
+  "유지보수 문의": "Maintenance",
+  "장비 판매·매입": "Sales / Buyback",
+  "일반 질문": "General question"
+};
+
+function catLabel(cat) {
+  return currentLang === "en" ? (CAT_EN[cat] || cat) : cat;
+}
 
 const sampleItems = [
   {
@@ -1264,15 +1327,20 @@ function renderBoard() {
   const all = loadItems();
   const items = all.filter(it => currentFilter === "전체" || it.cat === currentFilter);
   const sampleNote = (all === sampleItems)
-    ? '<p class="board-notice" style="margin:0 0 10px;">아래 두 건은 게시판 사용 예시입니다.</p>'
+    ? '<p class="board-notice" style="margin:0 0 10px;">' + esc(t("sampleNote")) + '</p>'
     : "";
   if (items.length === 0) {
-    container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:0.88rem;">해당 분류에 등록된 문의가 아직 없습니다.</div>';
+    container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:18px;font-size:0.88rem;">' + esc(t("emptyNote")) + '</div>';
     return;
   }
   container.innerHTML = sampleNote + items.map(it => {
-    const meta = it.contact ? ` · ${esc(it.contact)}` : "";
-    const statusBadge = it.sample ? "" : '<span class="tag-status">이 브라우저에만 표시</span>';
+    const isRecv = it.cat === "수리 접수";
+    const statusBadge = '<span class="tag-status' + (isRecv ? " recv" : "") + '">' +
+      esc(isRecv ? t("statusRecv") : t("statusInq")) + '</span>';
+    // 병원명·연락처는 공개 목록에 절대 출력하지 않는다 (관리자 메일 본문에만 포함)
+    const authorHtml = '<span class="comment-author private">🔒 ' + esc(t("listPrivate")) +
+      ' <span class="lock-note">' + esc(t("listPrivateNote")) + '</span></span>';
+    const timeText = it.sample ? t("sampleTime") : it.createdAt;
     const actionsHtml = it.sample ? "" : `
       <div class="comment-actions">
         <button type="button" class="mini-btn" onclick="showMailFor('${esc(it.id)}')">이 문의 메일로 보내기</button>
@@ -1282,11 +1350,11 @@ function renderBoard() {
       <div class="comment-item">
         <div class="comment-head">
           <div class="comment-badges">
-            <span class="tag-cat">${esc(it.cat)}</span>
+            <span class="tag-cat">${esc(catLabel(it.cat))}</span>
             ${statusBadge}
-            <span class="comment-author">${esc(it.name)}${meta}</span>
+            ${authorHtml}
           </div>
-          <span class="comment-time">${esc(it.createdAt)}</span>
+          <span class="comment-time">${esc(timeText)}</span>
         </div>
         <div class="comment-body">${esc(it.body)}</div>
         ${actionsHtml}
