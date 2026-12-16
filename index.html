@@ -20,23 +20,25 @@
   :root {
     color-scheme: light only;
     --bg: #ffffff;
-    --bg-soft: #fafafa;
-    --bg-tint: #f4f4f5;
+    --bg-soft: #ffffff;
+    --bg-tint: #f6faf8;
     --surface: #ffffff;
-    --surface-2: #f4f4f5;
+    --surface-2: #f3f7f5;
     --ink: #111827;
-    --ink-2: #18181b;
-    --accent: #18181b;
-    --accent-strong: #09090b;
-    --accent-soft: #f4f4f5;
-    --accent-border: #e4e4e7;
-    --text: #18181b;
-    --text-2: #3f3f46;
-    --muted: #71717a;
-    --border: #e4e4e7;
-    --border-strong: #d4d4d8;
-    --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 10px 28px rgba(24, 24, 27, 0.06);
-    --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
+    --ink-2: #111827;
+    --accent: #15803d;
+    --accent-strong: #166534;
+    --accent-soft: #ecfdf5;
+    --accent-border: #bbf7d0;
+    --accent-deep: #065f46;
+    --text: #111827;
+    --text-2: #374151;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 28px rgba(0, 0, 0, 0.06);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --green-shadow: 0 6px 16px rgba(21, 128, 61, 0.22);
     --radius: 16px;
   }
   * { box-sizing: border-box; }
@@ -86,11 +88,11 @@
     width: 30px;
     height: 30px;
     border-radius: 9px;
-    background: linear-gradient(135deg, #27272a, #09090b);
+    background: linear-gradient(135deg, #16a34a, #166534);
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    box-shadow: 0 4px 10px rgba(24, 24, 27, 0.22);
+    box-shadow: 0 4px 10px rgba(21, 128, 61, 0.28);
   }
   .lang-switch {
     display: inline-flex;
@@ -103,7 +105,7 @@
   .lang-btn {
     border: 0;
     background: transparent;
-    color: #525252;
+    color: #4b5563;
     font-size: 0.78rem;
     font-weight: 700;
     padding: 5px 11px;
@@ -115,15 +117,15 @@
   .lang-btn.active {
     background: var(--accent);
     color: #fff;
-    box-shadow: 0 2px 6px rgba(24, 24, 27, 0.22);
+    box-shadow: 0 2px 6px rgba(21, 128, 61, 0.24);
   }
 
   /* Hero */
   .hero {
     position: relative;
     overflow: hidden;
-    background: radial-gradient(circle at 82% 22%, rgba(24, 24, 27, 0.06), transparent 46%),
-                linear-gradient(180deg, #ffffff 0%, #fafafa 58%, #f4f4f5 100%);
+    background: radial-gradient(circle at 82% 22%, rgba(21, 128, 61, 0.08), transparent 46%),
+                linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #f6faf8 100%);
     color: var(--text);
     border-bottom: 1px solid var(--border);
     padding: 44px 18px 54px;
@@ -148,7 +150,7 @@
     border-radius: 999px;
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
-    color: #27272a;
+    color: #166534;
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -163,7 +165,7 @@
     font-weight: 400;
     color: var(--text);
   }
-  .hero h1 .accent { color: #71717a; }
+  .hero h1 .accent { color: var(--accent); }
   .hero-sub {
     font-size: 0.98rem;
     color: var(--text-2);
@@ -191,15 +193,15 @@
   }
   .btn:active { transform: scale(0.98); }
   .btn-primary {
-    background: var(--accent);
+    background: linear-gradient(135deg, #16a34a, #15803d);
     color: #fff;
-    box-shadow: 0 6px 16px rgba(24, 24, 27, 0.18);
+    box-shadow: var(--green-shadow);
   }
   .btn-primary:hover { background: var(--accent-strong); }
   .btn-outline {
     background: #ffffff;
-    color: #18181b;
-    border: 1px solid var(--border-strong);
+    color: #166534;
+    border: 1px solid var(--accent-border);
     box-shadow: var(--shadow-sm);
   }
   .btn-outline:hover { background: var(--accent-soft); }
@@ -211,7 +213,7 @@
   .gantry-svg {
     width: min(260px, 68vw);
     height: auto;
-    filter: drop-shadow(0 18px 30px rgba(24, 24, 27, 0.12));
+    filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.10));
   }
 
   /* Stats Strip */
@@ -241,7 +243,7 @@
     font-family: "Barlow Condensed", "Pretendard", sans-serif;
     font-size: 1.75rem;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--accent-strong);
     line-height: 1.1;
     margin-bottom: 4px;
   }
@@ -269,7 +271,7 @@
   }
   main > section:nth-of-type(even):not(.contact-card) {
     background: var(--bg-tint);
-    --muted: #525252;
+    --muted: #4b5563;
   }
   @media (min-width: 760px) {
     main > section:not(.contact-card) { padding: 30px 28px; }
@@ -282,7 +284,7 @@
     font-size: 0.82rem;
     font-weight: 700;
     letter-spacing: 0.12em;
-    color: var(--muted);
+    color: var(--accent);
     text-transform: uppercase;
     margin-bottom: 4px;
   }
@@ -314,9 +316,9 @@
     gap: 10px;
   }
   .card.featured {
-    border-color: var(--border-strong);
-    background: linear-gradient(180deg, #fafafa, var(--surface) 46%);
-    box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 10px 24px rgba(24, 24, 27, 0.08);
+    border-color: var(--accent-border);
+    background: linear-gradient(180deg, #f0fdf4, var(--surface) 46%);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 24px rgba(21, 128, 61, 0.10);
   }
   .badge {
     display: inline-block;
@@ -326,8 +328,13 @@
     font-size: 0.72rem;
     font-weight: 800;
     background: var(--accent-soft);
-    color: #27272a;
+    color: #166534;
     border: 1px solid var(--accent-border);
+  }
+  .card.featured .badge {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
   }
   .card h3 {
     margin: 0;
@@ -381,7 +388,7 @@
     border-radius: 10px;
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
-    color: #18181b;
+    color: var(--accent);
     display: grid;
     place-items: center;
     font-weight: 800;
@@ -418,7 +425,7 @@
     font-family: "Barlow Condensed", sans-serif;
     font-size: 1.15rem;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--accent);
     margin-bottom: 4px;
   }
   .step-title {
@@ -434,10 +441,10 @@
 
   /* Contact Card */
   .contact-card {
-    background: radial-gradient(circle at 88% 12%, rgba(24, 24, 27, 0.05), transparent 46%),
-                linear-gradient(135deg, #fafafa 0%, #f4f4f5 55%, #ffffff 100%);
+    background: radial-gradient(circle at 88% 12%, rgba(21, 128, 61, 0.08), transparent 46%),
+                linear-gradient(135deg, #ffffff 0%, #f0fdf4 58%, #ffffff 100%);
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid var(--accent-border);
     border-radius: 22px;
     padding: 26px 20px;
     display: flex;
@@ -462,7 +469,7 @@
     gap: 12px;
     font-size: 0.9rem;
     font-weight: 700;
-    color: #18181b;
+    color: #111827;
   }
   .contact-btns {
     display: flex;
@@ -519,7 +526,7 @@
   .cat-chip {
     border: 1px solid var(--border);
     background: var(--surface-2);
-    color: #525252;
+    color: #4b5563;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 6px 12px;
@@ -551,11 +558,11 @@
     font-size: 0.9rem;
     box-shadow: var(--shadow-sm);
   }
-  .inp::placeholder, .txt::placeholder { color: #a3a3a3; }
+  .inp::placeholder, .txt::placeholder { color: #9ca3af; }
   .inp:focus, .txt:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.10);
+    box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
   }
   .txt { min-height: 76px; resize: vertical; }
   .board-submit-row {
@@ -568,7 +575,7 @@
   .board-hint { font-size: 0.78rem; color: var(--muted); }
   .btn-submit {
     border: 0;
-    background: linear-gradient(135deg, #27272a, #09090b);
+    background: linear-gradient(135deg, #16a34a, #15803d);
     color: #fff;
     font-weight: 800;
     font-size: 0.88rem;
@@ -576,7 +583,7 @@
     border-radius: 10px;
     cursor: pointer;
     font-family: inherit;
-    box-shadow: 0 4px 12px rgba(24, 24, 27, 0.18);
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.24);
   }
   .filter-bar {
     display: flex;
@@ -590,7 +597,7 @@
     gap: 10px;
   }
   .comment-item {
-    background: var(--bg-soft);
+    background: var(--surface-2);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px;
@@ -615,7 +622,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--accent-soft);
-    color: #27272a;
+    color: #166534;
     border: 1px solid var(--accent-border);
   }
   .tag-status {
@@ -624,11 +631,11 @@
     padding: 3px 8px;
     border-radius: 999px;
     background: var(--surface-2);
-    color: #525252;
+    color: #4b5563;
   }
   .tag-status.done {
-    background: #e4e4e7;
-    color: #18181b;
+    background: #dcfce7;
+    color: #166534;
   }
   .tag-status.recv {
     background: var(--accent);
@@ -648,7 +655,7 @@
     font-size: 0.8rem;
     color: var(--muted);
     background: var(--surface-2);
-    border: 1px dashed #d4d4d8;
+    border: 1px dashed var(--border-strong);
     border-radius: 999px;
     padding: 3px 10px;
   }
@@ -680,7 +687,7 @@
   .comment-reply-head {
     font-weight: 800;
     font-size: 0.78rem;
-    color: #18181b;
+    color: #166534;
     margin-bottom: 2px;
   }
   .comment-actions {
@@ -691,7 +698,7 @@
   .mini-btn {
     border: 1px solid var(--border);
     background: var(--surface);
-    color: #525252;
+    color: #4b5563;
     font-size: 0.75rem;
     font-weight: 700;
     padding: 4px 10px;
@@ -709,9 +716,9 @@
   .board-notice {
     font-size: 0.8rem;
     line-height: 1.6;
-    color: #525252;
+    color: #4b5563;
     background: var(--surface-2);
-    border: 1px dashed #d4d4d8;
+    border: 1px dashed #d1d5db;
     border-radius: 10px;
     padding: 10px 12px;
     margin: 12px 0 0;
@@ -719,8 +726,8 @@
   .board-notice b { color: var(--text); }
   .mail-panel {
     margin-top: 14px;
-    border: 1px solid var(--border);
-    background: linear-gradient(180deg, #fafafa, var(--surface) 62%);
+    border: 1px solid var(--accent-border);
+    background: linear-gradient(180deg, #f0fdf4, var(--surface) 62%);
     border-radius: 12px;
     padding: 14px 16px;
   }
@@ -739,7 +746,7 @@
   .mail-panel p b { color: var(--text); }
   .mail-to {
     font-weight: 800;
-    color: #18181b;
+    color: #166534;
     word-break: break-all;
   }
   .mail-actions {
@@ -762,7 +769,7 @@
   .copy-done {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #18181b;
+    color: #166534;
   }
 
   /* Field Cases · Q&A (CASE_QNA) */
@@ -799,7 +806,7 @@
     font-family: "Barlow Condensed", "Pretendard", sans-serif;
     font-size: 0.98rem;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--accent);
     letter-spacing: 0.06em;
   }
   .case-system {
@@ -808,7 +815,7 @@
     padding: 3px 9px;
     border-radius: 999px;
     background: var(--surface-2);
-    color: #525252;
+    color: #4b5563;
     border: 1px solid var(--border);
   }
   .case-card h3 {
@@ -824,13 +831,13 @@
     font-weight: 700;
     line-height: 1.55;
     color: var(--text);
-    background: #fafafa;
+    background: #f0fdf4;
     border-left: 3px solid var(--accent);
     border-radius: 8px;
     padding: 10px 12px;
   }
   .case-q .q-mark {
-    color: #18181b;
+    color: var(--accent);
     font-weight: 800;
     margin-right: 6px;
   }
@@ -876,9 +883,9 @@
     margin: 14px 0 0;
     font-size: 0.8rem;
     line-height: 1.6;
-    color: #525252;
+    color: #4b5563;
     background: var(--surface);
-    border: 1px dashed #d4d4d8;
+    border: 1px dashed #d1d5db;
     border-radius: 10px;
     padding: 10px 12px;
   }
@@ -887,13 +894,13 @@
   .privacy-note {
     font-size: 0.8rem;
     line-height: 1.6;
-    color: var(--text);
+    color: #166534;
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
     border-radius: 10px;
     padding: 10px 12px;
   }
-  .privacy-note b { color: #18181b; }
+  .privacy-note b { color: #14532d; }
 
   /* Mini-app extras */
   .admin-row {
@@ -904,9 +911,9 @@
     margin: 0 0 10px;
   }
   .admin-toggle {
-    border: 1px dashed #d4d4d8;
+    border: 1px dashed var(--border-strong);
     background: var(--surface-2);
-    color: #525252;
+    color: #4b5563;
     font-size: 0.76rem;
     font-weight: 800;
     padding: 5px 12px;
@@ -940,7 +947,7 @@
     border-radius: 999px;
     background: var(--accent-soft);
     border: 1px solid var(--accent-border);
-    color: #18181b;
+    color: #166534;
     font-weight: 700;
     font-size: 0.82rem;
   }
@@ -986,19 +993,19 @@
       <svg class="gantry-svg" viewBox="0 0 260 260" fill="none">
         <defs>
           <linearGradient id="g1" x1="0" y1="0" x2="260" y2="260" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#a3a3a3"/>
-            <stop offset="55%" stop-color="#525252"/>
-            <stop offset="100%" stop-color="#18181b"/>
+            <stop offset="0%" stop-color="#d1d5db"/>
+            <stop offset="55%" stop-color="#9ca3af"/>
+            <stop offset="100%" stop-color="#6b7280"/>
           </linearGradient>
         </defs>
-        <circle cx="130" cy="130" r="112" stroke="url(#g1)" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.55"/>
-        <circle cx="130" cy="130" r="90" stroke="#e4e4e7" stroke-width="26"/>
+        <circle cx="130" cy="130" r="112" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 7" opacity="0.35"/>
+        <circle cx="130" cy="130" r="90" stroke="#e5e7eb" stroke-width="26"/>
         <circle cx="130" cy="130" r="90" stroke="url(#g1)" stroke-width="3.5"/>
-        <circle cx="130" cy="130" r="67" stroke="#d4d4d8" stroke-width="1.5"/>
-        <circle cx="130" cy="130" r="56" stroke="#525252" stroke-width="2.5" opacity="0.9"/>
-        <circle cx="130" cy="130" r="42" stroke="#18181b" stroke-width="2"/>
-        <path d="M90 198 L170 198 L184 226 L76 226 Z" fill="#e4e4e7" stroke="#525252" stroke-width="1.5"/>
-        <rect x="112" y="132" width="36" height="58" rx="6" fill="#d4d4d8" opacity="0.7" stroke="#18181b" stroke-width="1.5"/>
+        <circle cx="130" cy="130" r="67" stroke="#d1d5db" stroke-width="1.5"/>
+        <circle cx="130" cy="130" r="56" stroke="#15803d" stroke-width="2.5"/>
+        <circle cx="130" cy="130" r="42" stroke="#9ca3af" stroke-width="2"/>
+        <path d="M90 198 L170 198 L184 226 L76 226 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.5"/>
+        <rect x="112" y="132" width="36" height="58" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1.5"/>
       </svg>
     </div>
   </div>
