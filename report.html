@@ -1207,6 +1207,7 @@ async function makePDF() {
 const MAIL_TO = "sjc0468@naver.com";
 const MAIL_BODY_MAX = 1500; // URL 길이 제한을 피하기 위한 본문 글자 수 상한
 const won = (v) => (txt(v) ? fmtNum(v) + "원" : "-");
+const ml = (s) => txt(s).replace(/\r\n?/g, "\n").replace(/\n/g, "\r\n"); // 여러 줄 입력을 메일 본문 줄바꿈으로
 
 function mailSubject() {
   const seg = [txt(S.hospital), txt(S.model), slashDate(S.rows[0] && S.rows[0].date)].filter(Boolean);
@@ -1233,7 +1234,7 @@ function mailBody() {
     if (txt(r.start) || txt(r.end)) bits.push((txt(r.start) || "-") + "~" + (txt(r.end) || "-"));
     if (txt(r.dur)) bits.push("소요 " + txt(r.dur) + "H");
     if (txt(r.wait)) bits.push("대기 " + txt(r.wait) + "H");
-    if (txt(r.note)) bits.push("비고 " + txt(r.note));
+    if (txt(r.note)) bits.push("비고 " + txt(r.note).replace(/\s+/g, " "));
     if (bits.length) tlines.push((i + 1) + "회차  " + bits.join(" · "));
   });
   if (tlines.length) { L.push(""); L.push("■ SERVICE 시간"); tlines.forEach((x) => L.push(x)); }
@@ -1241,9 +1242,9 @@ function mailBody() {
   if (txt(S.reportTitle) || txt(S.reportBody)) {
     L.push(""); L.push("■ REPORT");
     if (txt(S.reportTitle)) L.push("제목 : " + txt(S.reportTitle));
-    if (txt(S.reportBody)) L.push(txt(S.reportBody));
+    if (txt(S.reportBody)) L.push(ml(S.reportBody));
   }
-  if (txt(S.special)) { L.push(""); L.push("■ 특기 사항"); L.push(txt(S.special)); }
+  if (txt(S.special)) { L.push(""); L.push("■ 특기 사항"); L.push(ml(S.special)); }
 
   const used = S.parts.filter((p) => txt(p.name) || txt(p.pn) || txt(p.ea));
   if (used.length) {
@@ -1267,7 +1268,7 @@ function mailBody() {
     L.push("총 청구금액 : " + won(b.total));
   }
 
-  if (txt(S.request)) { L.push(""); L.push("■ 병원요구사항"); L.push(txt(S.request)); }
+  if (txt(S.request)) { L.push(""); L.push("■ 병원요구사항"); L.push(ml(S.request)); }
   if (txt(S.customerName)) { L.push(""); L.push("■ 확인"); L.push("성명 : " + txt(S.customerName)); }
   L.push(""); L.push("—"); L.push("제이컴퍼니MD · ☎ 032-552-1339 · 📞 010-3937-0468");
 
