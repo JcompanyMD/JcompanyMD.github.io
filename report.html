@@ -468,7 +468,7 @@
             <input class="inp" id="f-reportTitle" type="text" placeholder="예: 12월 정기 점검" />
           </label>
           <label class="field"><span class="lbl">REPORT 내용</span>
-            <textarea class="txt tall" id="f-reportBody" placeholder="예)&#10;1. Cal 진행&#10;2. Log 확인&#10;3. Data 백업&#10;4. Fan 청소&#10;5. 이미지 아티팩트 점검"></textarea>
+            <textarea class="txt tall" id="f-reportBody" placeholder="예)&#10;1. Data 백업&#10;2. Tube if 조정(80.100.120kv)&#10;3. Cal 진행&#10;4. Rdd log 확인&#10;5. Fan 청소&#10;6. 이미지 상태 확인&#10;7. 저장 공간 정리"></textarea>
           </label>
           <label class="field"><span class="lbl">특기 사항</span>
             <textarea class="txt" id="f-special" placeholder="예: Cal 현재는 사라짐. 추후 발생 시 디텍터 보드 교환 필요(비용 발생)"></textarea>
@@ -1081,7 +1081,7 @@ function syncForm() {
 }
 
 /* ---------- 예시 · 기본문구 ---------- */
-const PM_TEXT = "1. Cal 진행\n2. Log 확인\n3. Data 백업\n4. Fan 청소\n5. 이미지 아티팩트 점검";
+const PM_TEXT = "1. Data 백업\n2. Tube if 조정(80.100.120kv)\n3. Cal 진행\n4. Rdd log 확인\n5. Fan 청소\n6. 이미지 상태 확인\n7. 저장 공간 정리";
 function fillPM() {
   if (!txt(S.reportBody)) S.reportTitle = S.reportTitle || "정기 점검";
   S.reportBody = PM_TEXT;
