@@ -392,7 +392,7 @@
             </label>
           </div>
           <label class="field"><span class="lbl">JOB NO <em>자동</em></span>
-            <input class="inp" id="f-jobNo" type="text" placeholder="JMD-261216-01" />
+            <input class="inp" id="f-jobNo" type="text" placeholder="JMD-20261216-01" />
           </label>
           <div class="field">
             <span class="lbl">J.CODE</span>
@@ -707,7 +707,7 @@ let S = DEFAULTS();
 /* ---------- 날짜·숫자 유틸 ---------- */
 const pad2 = (n) => String(n).padStart(2, "0");
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
-const yymmdd = (iso) => { const d = txt(iso) || todayISO(); return d.slice(2).replace(/-/g, ""); };
+const yymmdd = (iso) => { const d = txt(iso) || todayISO(); return d.replace(/-/g, ""); }; // JMD-YYYYMMDD-01
 const slashDate = (iso) => txt(iso) ? txt(iso).replace(/-/g, "/") : "";
 const fmtNum = (v) => {
   const s = txt(v);
