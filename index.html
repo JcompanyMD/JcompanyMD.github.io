@@ -94,6 +94,32 @@
     flex-shrink: 0;
     box-shadow: 0 4px 10px rgba(21, 128, 61, 0.28);
   }
+  .nav-report {
+    display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+    margin-left: auto; flex-shrink: 0;
+    font-size: 0.78rem; font-weight: 800; color: var(--accent-strong);
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    border-radius: 999px; padding: 6px 12px; letter-spacing: -0.01em;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+  .nav-report:hover { background: #dcfce7; }
+  .nav-report:active { transform: scale(0.98); }
+  .nav-report .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .lang-switch { margin-left: 8px; flex-shrink: 0; }
+  @media (max-width: 560px) {
+    .nav-report span.long { display: none; }
+    .nav-report { padding: 6px 10px; font-size: 0.74rem; }
+    .brand small { display: none; }
+    .brand { white-space: nowrap; font-size: 1rem; }
+  }
+  .footer-report {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px;
+    font-weight: 800; color: var(--accent-strong);
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    border-radius: 999px; padding: 7px 14px; font-size: 0.78rem;
+  }
+  .footer-report:hover { background: #dcfce7; }
+
   .lang-switch {
     display: inline-flex;
     background: var(--surface-2);
@@ -103,7 +129,7 @@
     gap: 2px;
   }
   .lang-btn {
-    border: 0;
+    border: 0; white-space: nowrap;
     background: transparent;
     color: #4b5563;
     font-size: 0.78rem;
@@ -967,6 +993,9 @@
       </div>
       <span>제이컴퍼니MD <small style="font-weight:500;opacity:.75;font-size:.76rem;">J-Company MD</small></span>
     </div>
+    <a class="nav-report" href="report.html" title="현장 서비스 리포트 작성 · A4 인쇄 / PDF">
+      <span class="dot"></span>서비스 리포트<span class="long"> 작성</span>
+    </a>
     <div class="lang-switch" role="tablist" aria-label="Language switch">
       <button class="lang-btn active" id="btn-ko" onclick="setLang('ko')">한국어</button>
       <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
@@ -1234,6 +1263,7 @@
   <div class="site-footer">
     <div class="footer-copy">© 2026 제이컴퍼니MD (J-Company MD). All rights reserved.</div>
     <div>서울 · 부산 · 전주 영업소 · ☎️ 032-552-1339 · 📞 010-3937-0468 · ✉️ sjc0468@naver.com</div>
+    <div><a class="footer-report" href="report.html">📄 현장 서비스 리포트 작성 · A4 인쇄 / PDF</a></div>
   </div>
 </main>
 

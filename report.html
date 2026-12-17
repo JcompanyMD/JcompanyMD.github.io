@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-mode="web">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light only" />
+<title>SERVICE REPORT 작성 | 제이컴퍼니MD</title>
+<meta name="description" content="제이컴퍼니MD 현장 서비스 리포트(시정-003) 작성 — 병원명·장비·작업 내역·수리 부품·청구 내역을 입력하고 A4 1장으로 바로 인쇄하거나 PDF로 저장하세요. 032-552-1339 · 010-3937-0468" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    color-scheme: light only;
+    --surface-2: #f3f7f5;
+    --ink: #111827;
+    --text: #111827;
+    --muted: #6b7280;
+    --accent: #15803d;
+    --accent-strong: #166534;
+    --accent-deep: #065f46;
+    --accent-soft: #ecfdf5;
+    --accent-border: #bbf7d0;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.05);
+    --green-shadow: 0 6px 16px rgba(21,128,61,.22);
+    --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #f7faf8;
+    color: var(--text);
+    font-family: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* ================= Top bar ================= */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner { max-width: 1340px; margin: 0 auto; padding: 9px 16px; display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: -.02em; font-size: 1rem; white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 720px) {
+    .brand small { display: none; }
+    .topbar-title { display: none; }
+    .topbar-inner { padding: 9px 12px; }
+  }
+  .brand small { color: var(--muted); font-weight: 500; font-size: .76rem; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+    background: linear-gradient(135deg, #16a34a, #166534);
+    display: grid; place-items: center;
+    box-shadow: 0 4px 10px rgba(21,128,61,.28);
+  }
+  .topbar-title {
+    margin-left: 2px; padding-left: 12px;
+    border-left: 1px solid var(--border);
+    font-size: .8rem; color: var(--muted); font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 7px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 11px 16px; border-radius: 12px;
+    font-weight: 700; font-size: .9rem; border: 0; cursor: pointer;
+    font-family: inherit; white-space: nowrap;
+    transition: transform .15s ease, background .15s ease, opacity .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: linear-gradient(135deg, #16a34a, #15803d); color: #fff; box-shadow: var(--green-shadow); }
+  .btn-primary:hover { background: var(--accent-strong); }
+  .btn-outline { background: #fff; color: var(--accent-strong); border: 1px solid var(--accent-border); box-shadow: var(--shadow-sm); }
+  .btn-outline:hover { background: var(--accent-soft); }
+  .btn-ghost { background: var(--surface-2); color: #4b5563; border: 1px solid var(--border); }
+  .btn-ghost:hover { background: #e9efec; }
+  .btn-sm { padding: 8px 12px; font-size: .82rem; border-radius: 10px; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+
+  /* ================= Layout ================= */
+  .layout {
+    max-width: 1340px; margin: 0 auto;
+    padding: 18px 16px 116px;
+    display: grid; grid-template-columns: 1fr; gap: 20px;
+  }
+  @media (min-width: 1100px) {
+    .layout { grid-template-columns: 442px minmax(0,1fr); align-items: start; gap: 26px; padding-bottom: 44px; }
+    .form-pane-inner { position: sticky; top: 68px; max-height: calc(100vh - 84px); overflow-y: auto; padding-right: 8px; }
+    .form-pane-inner::-webkit-scrollbar { width: 8px; }
+    .form-pane-inner::-webkit-scrollbar-thumb { background: #d8e3dc; border-radius: 8px; }
+  }
+
+  /* ================= Form ================= */
+  .form-head h1 { font-size: 1.16rem; margin: 0 0 3px; letter-spacing: -.02em; }
+  .form-head p { margin: 0 0 12px; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+  .panel {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 14px; box-shadow: var(--shadow-sm);
+    margin-bottom: 11px; overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 13px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    font-size: .8rem; font-weight: 800; color: var(--accent-strong);
+  }
+  .panel-head .num {
+    width: 18px; height: 18px; border-radius: 6px; flex-shrink: 0;
+    background: var(--accent); color: #fff; font-size: .67rem;
+    display: grid; place-items: center; font-weight: 800;
+  }
+  .panel-head .right { margin-left: auto; font-weight: 600; color: var(--muted); font-size: .72rem; }
+  .panel-body { padding: 12px 13px 14px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .field { display: block; margin-bottom: 9px; min-width: 0; }
+  .field:last-child { margin-bottom: 0; }
+  .field > .lbl { display: flex; align-items: center; gap: 5px; font-size: .73rem; font-weight: 700; color: #4b5563; margin-bottom: 4px; }
+  .field > .lbl em { font-style: normal; color: var(--accent); font-weight: 800; font-size: .68rem; }
+  .field > .lbl .auto { margin-left: auto; font-weight: 700; font-size: .66rem; color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 999px; padding: 1px 7px; }
+  .inp, .sel, .txt {
+    width: 100%; font-family: inherit; font-size: .87rem; color: var(--text);
+    background: #fff; border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 9px 10px; outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+  }
+  .inp:focus, .sel:focus, .txt:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(21,128,61,.13); }
+  .txt { resize: vertical; min-height: 72px; line-height: 1.55; }
+  .txt.tall { min-height: 120px; }
+  .inp.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    border: 1px solid var(--border-strong); background: #fff;
+    color: #4b5563; font-family: inherit; font-size: .78rem; font-weight: 700;
+    border-radius: 999px; padding: 7px 12px; cursor: pointer; transition: all .15s ease;
+  }
+  .chip:hover { border-color: var(--accent-border); background: #f9fdfa; }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 2px 8px rgba(21,128,61,.22); }
+
+  /* worker rows */
+  .worker { border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; margin-bottom: 8px; background: #fcfdfc; }
+  .worker:last-child { margin-bottom: 0; }
+  .worker-top { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+  .worker-top .tag { font-size: .7rem; font-weight: 800; color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-border); border-radius: 6px; padding: 2px 7px; }
+  .worker-top .inp { flex: 1; padding: 7px 9px; font-size: .84rem; }
+  .sign-box { border: 1px dashed var(--border-strong); border-radius: 9px; background: #fff; padding: 5px; position: relative; }
+  .sign-box canvas { display: block; width: 100%; height: 84px; border-radius: 5px; touch-action: none; cursor: crosshair; }
+  .sign-box.filled { border-style: solid; border-color: var(--accent-border); }
+  .sign-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 5px; gap: 6px; }
+  .sign-foot .who { font-size: .71rem; font-weight: 700; color: #6b7280; }
+  .sign-clear { border: 0; background: transparent; color: var(--muted); font-size: .71rem; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: underline; }
+  .sign-clear:hover { color: #dc2626; }
+
+  /* time rows */
+  .trow { border: 1px solid var(--border); border-radius: 11px; padding: 9px 10px; margin-bottom: 8px; background: #fcfdfc; }
+  .trow:last-child { margin-bottom: 0; }
+  .trow-head { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .trow-head .n { font-size: .7rem; font-weight: 800; color: #fff; background: #4b5563; border-radius: 5px; padding: 2px 7px; }
+  .trow-head .btn-mini { margin-left: auto; border: 1px solid var(--accent-border); background: #fff; color: var(--accent-strong); font-size: .68rem; font-weight: 800; border-radius: 999px; padding: 2px 8px; cursor: pointer; font-family: inherit; }
+  .trow-head .btn-mini.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .trow .inp { padding: 7px 8px; font-size: .82rem; }
+  .trow .grid3, .trow .grid2 { gap: 6px; margin-bottom: 6px; }
+
+  /* parts */
+  .plist { display: grid; gap: 6px; }
+  .prow { display: grid; grid-template-columns: 1fr 1fr 46px; gap: 6px; }
+  .prow .inp { padding: 7px 8px; font-size: .8rem; }
+  .panel-sub { font-size: .7rem; font-weight: 700; color: var(--muted); margin: 10px 0 5px; }
+  .panel-sub:first-child { margin-top: 0; }
+
+  /* bill */
+  .bill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .vat-modes { display: flex; gap: 5px; margin-bottom: 7px; }
+  .vat-modes button { flex: 1; border: 1px solid var(--border-strong); background: #fff; color: #4b5563; font-family: inherit; font-size: .72rem; font-weight: 700; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+  .vat-modes button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .form-actions { display: flex; gap: 7px; margin-top: 2px; }
+  .form-actions .btn { flex: 1; font-size: .84rem; padding: 10px 8px; }
+  .save-state { font-size: .71rem; color: var(--muted); text-align: right; margin-top: 7px; min-height: 15px; }
+  .save-state.on { color: var(--accent); }
+
+  .hist { margin-top: 9px; }
+  .hist-item {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    border: 1px solid var(--border); background: #fff; border-radius: 9px;
+    padding: 8px 10px; margin-bottom: 5px; cursor: pointer; font-family: inherit;
+    font-size: .78rem; color: #374151; text-align: left;
+  }
+  .hist-item:hover { border-color: var(--accent-border); background: #f9fdfa; }
+  .hist-item b { font-weight: 800; color: #111827; }
+  .hist-item .when { margin-left: auto; font-size: .68rem; color: var(--muted); white-space: nowrap; }
+  .hist-empty { font-size: .74rem; color: var(--muted); }
+
+  /* ================= Preview ================= */
+  .preview-pane { min-width: 0; }
+  .preview-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+  .preview-head h2 { font-size: .9rem; margin: 0; letter-spacing: -.01em; }
+  .preview-head .tag { font-size: .66rem; font-weight: 800; color: var(--accent-strong); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 2px 8px; border-radius: 999px; letter-spacing: .05em; }
+  .preview-head .spacer { flex: 1; }
+  .preview-head .note { font-size: .73rem; color: var(--muted); }
+  .sheet-wrap { position: relative; display: flex; justify-content: center; align-items: flex-start; }
+  .sheet-scale { transform-origin: top center; }
+  body.capturing .sheet-scale { transform: none !important; }
+  body.capturing .sheet-wrap { display: block !important; height: auto !important; overflow: visible !important; width: 794px; }
+  body.capturing .sheet { box-shadow: none !important; border: 0 !important; }
+  html.capturing, body.capturing { overflow: visible !important; }
+  body.capturing .layout { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  body.capturing .preview-pane { width: 794px !important; }
+  body.capturing .preview-head { display: none !important; }
+
+  /* ================= A4 sheet ================= */
+  .sheet {
+    width: 210mm; min-height: 297mm; padding: 10mm;
+    background: #fff; color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0,0,0,.07), 0 18px 40px rgba(0,0,0,.10);
+    border: 1px solid #e8ece9;
+    font-size: 8.4pt; line-height: 1.45;
+    display: flex; flex-direction: column;
+  }
+
+  /* sheet header */
+  .sh { display: flex; align-items: flex-start; gap: 9px; padding-bottom: 6px; border-bottom: 1.2mm solid var(--accent-strong); }
+  .sh-logo { width: 11mm; height: 11mm; border-radius: 2.4mm; flex-shrink: 0; background: linear-gradient(135deg,#16a34a,#166534); display: grid; place-items: center; }
+  .sh-co { flex: 1; min-width: 0; }
+  .sh-co .nm { font-size: 14.5pt; font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  .sh-co .nm span { font-size: 7.4pt; font-weight: 700; color: var(--accent); letter-spacing: .1em; margin-left: 4px; vertical-align: 2px; }
+  .sh-co .tagline { font-size: 7.2pt; color: #4b5563; margin-top: 1px; letter-spacing: -.01em; }
+  .sh-contact { text-align: right; font-size: 7.1pt; color: #4b5563; line-height: 1.55; flex-shrink: 0; }
+  .sh-contact b { color: #0f172a; font-weight: 800; letter-spacing: .01em; }
+  .sh-contact .site { color: var(--accent); font-weight: 800; }
+
+  /* title band */
+  .sh-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 5px; padding: 3px 0 4px; }
+  .sh-title .t { font-size: 19pt; font-weight: 900; font-style: italic; letter-spacing: .01em; line-height: 1; color: #0f172a; }
+  .sh-title .t em { font-style: italic; color: var(--accent); }
+  .sh-title .kr { font-size: 7.6pt; font-weight: 700; color: #6b7280; letter-spacing: .2em; padding-top: 4px; }
+
+  .sh-body { flex: 1; display: flex; flex-direction: column; margin-top: 2px; }
+
+  /* generic grid tables */
+  table.g { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.g th, table.g td { border: 0.35mm solid #cfdad4; padding: 4.6px 6px; vertical-align: middle; word-break: break-word; overflow-wrap: anywhere; }
+  table.g th { background: #f2f8f4; color: #166534; font-weight: 800; font-size: 7.8pt; text-align: center; letter-spacing: -.01em; }
+  table.g td { font-size: 9.1pt; font-weight: 600; color: #0f172a; }
+  table.g td.c { text-align: center; }
+  table.g tr.h td { background: #f2f8f4; color: #166534; font-weight: 800; font-size: 7.8pt; text-align: center; }
+  .ph-empty { color: #b9c1bd; font-weight: 500; }
+
+  /* worker cell */
+  .wk { display: flex; align-items: center; gap: 6px; }
+  .wk .name { font-weight: 700; font-size: 8.4pt; }
+  .wk .sg { margin-left: auto; display: flex; align-items: center; gap: 3px; }
+  .wk .sg img { max-height: 8.4mm; max-width: 22mm; display: block; }
+  .wk .sg .lbl { font-size: 6.2pt; color: #9aa3a0; letter-spacing: .02em; }
+
+  /* J.CODE */
+  .jcode { display: flex; align-items: center; gap: 4px; justify-content: center; flex-wrap: nowrap; }
+  .jc { font-size: 8.4pt; font-weight: 700; color: #7f8b86; padding: 1.5px 5px; border-radius: 2px; white-space: nowrap; }
+  .jc.on { color: #fff; background: var(--accent); font-weight: 800; box-shadow: 0 1px 3px rgba(21,128,61,.35); }
+  .jc-sep { color: #c3ccc7; font-size: 7.4pt; }
+
+  /* time table */
+  table.g.time th { font-size: 7.2pt; }
+  table.g.time td { font-size: 8.4pt; text-align: center; font-variant-numeric: tabular-nums; }
+  table.g.time td.note { text-align: left; }
+
+  /* report / special */
+  .mid { display: grid; grid-template-columns: 1fr 62mm; flex: 1; min-height: 58mm; }
+  .mid > div { border: 0.35mm solid #cfdad4; margin-top: -0.35mm; padding: 0; display: flex; flex-direction: column; }
+  .mid .rp { border-right: 0; }
+  .rp-head { display: flex; align-items: baseline; gap: 5px; padding: 3px 6px 2px; border-bottom: 0.25mm dashed #dde5e0; }
+  .rp-head .k { font-size: 7.5pt; font-weight: 900; color: #166534; letter-spacing: .04em; }
+  .rp-head .ttl { font-size: 9.6pt; font-weight: 800; color: #0f172a; }
+  .rp-body { padding: 5px 8px 7px; font-size: 9.1pt; line-height: 1.72; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+  .sp-head { padding: 3px 6px 2px; border-bottom: 0.25mm dashed #dde5e0; font-size: 7.5pt; font-weight: 900; color: #166534; letter-spacing: .02em; }
+  .sp-body { padding: 5px 8px 7px; font-size: 8.5pt; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+
+  /* parts table */
+  table.g.parts th, table.g.parts td { padding: 3.6px 5px; font-size: 8.3pt; }
+  table.g.parts .vlabel { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .18em; font-size: 7pt; font-weight: 900; color: #166534; background: #f2f8f4; text-align: center; padding: 2px 1px; }
+  table.g.parts td.fld { height: 8.6mm; }
+
+  /* bill */
+  table.bill { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.bill th, table.bill td { border: 0.35mm solid #cfdad4; padding: 4.4px 6px; font-size: 8.6pt; vertical-align: middle; }
+  table.bill tr.hh th { background: #f2f8f4; color: #166534; font-size: 7.4pt; font-weight: 800; text-align: center; }
+  table.bill th.lb { background: #f7fbf8; color: #374151; font-size: 7.9pt; font-weight: 700; text-align: left; }
+  table.bill td.amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  table.bill td.req { padding: 0; vertical-align: top; }
+  .req-in { display: flex; flex-direction: column; height: 100%; min-height: 50mm; }
+  .req-t { padding: 2.5px 6px; background: #f2f8f4; color: #166534; font-size: 7.4pt; font-weight: 800; text-align: center; border-bottom: 0.3mm solid #cfdad4; }
+  .req-b { flex: 1; padding: 4px 6px; font-size: 8pt; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .req-s { display: flex; align-items: center; gap: 5px; padding: 3px 6px 4px; border-top: 0.25mm dashed #dde5e0; font-size: 7.8pt; }
+  .req-s .lb { font-weight: 800; color: #374151; }
+  .req-s .nm { font-weight: 700; color: #0f172a; }
+  .req-s .sg { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+  .req-s .sg img { max-height: 9mm; max-width: 30mm; display: block; }
+  .req-s .sg .lbl { font-size: 6pt; color: #b9c1bd; letter-spacing: .04em; }
+  .total-row th, .total-row td { background: #f2f8f4; font-weight: 800; color: #0f172a; }
+
+  .sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; padding-top: 3px; border-top: 0.3mm solid #dfe7e2; font-size: 6.8pt; color: #8a938f; letter-spacing: .02em; }
+  .sheet-foot b { color: #6b7280; font-weight: 700; }
+
+  /* ================= action bar / toast ================= */
+  .actionbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; gap: 8px; padding: 9px 13px calc(9px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+  }
+  .actionbar .btn { flex: 1; }
+  @media (min-width: 1100px) { .actionbar { display: none; } }
+  .hide-sm { display: none; }
+  @media (min-width: 640px) { .hide-sm { display: inline-flex; } }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%) translateY(8px);
+    background: #111827; color: #fff; font-size: .8rem; font-weight: 600;
+    padding: 10px 16px; border-radius: 12px; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; z-index: 90; max-width: 88vw; text-align: center; line-height: 1.45;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .pdf-ready { display: none; margin-top: 9px; padding: 11px 13px; border: 1px solid var(--accent-border); background: var(--accent-soft); border-radius: 12px; font-size: .82rem; color: var(--accent-strong); }
+  .pdf-ready.on { display: block; }
+  .pdf-ready a { display: flex; align-items: center; justify-content: center; margin-top: 8px; background: var(--accent); color: #fff; font-weight: 800; padding: 12px 16px; border-radius: 10px; }
+
+  /* ================= Print ================= */
+  @page { size: A4; margin: 10mm; }
+  @media print {
+    .no-print, .topbar, .actionbar, .toast, .pdf-ready, .preview-head, .form-pane { display: none !important; }
+    html, body { background: #fff !important; }
+    .layout { display: block; padding: 0; margin: 0; max-width: none; }
+    .preview-pane { margin: 0; }
+    .sheet-wrap { display: block; height: auto !important; overflow: visible !important; }
+    .sheet-scale { transform: none !important; }
+    .sheet { width: auto; min-height: 270mm; padding: 0; margin: 0; box-shadow: none; border: 0; }
+    table, tr, .mid, .req-in { page-break-inside: avoid; }
+    .sheet-foot { page-break-inside: avoid; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></span>
+      <span>제이컴퍼니MD <small>J-Company MD</small></span>
+    </a>
+    <span class="topbar-title">SERVICE REPORT 작성</span>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-ghost btn-sm hide-sm" onclick="printReport()">🖨️ 바로 인쇄</button>
+      <button type="button" class="btn btn-primary btn-sm" id="pdf-top" onclick="makePDF()">⬇️ PDF 다운로드</button>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- ================= 입력 ================= -->
+  <section class="form-pane no-print">
+    <div class="form-pane-inner">
+      <div class="form-head">
+        <h1>서비스 리포트 작성</h1>
+        <p>양식 시정-003(V1) · A4 1장. 입력하면 옆 A4 리포트가 바로 채워지고, 인쇄·PDF로 그대로 나갑니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">1</span> 기본 정보</div>
+        <div class="panel-body">
+          <label class="field"><span class="lbl">병원명</span>
+            <input class="inp" id="f-hospital" type="text" placeholder="예: 마디세상병원" />
+          </label>
+          <div class="grid2">
+            <label class="field"><span class="lbl">MODEL</span>
+              <input class="inp" id="f-model" type="text" placeholder="예: Aquilion Lightning" />
+            </label>
+            <label class="field"><span class="lbl">S/N</span>
+              <input class="inp" id="f-sn" type="text" placeholder="예: 2MB1234567" />
+            </label>
+          </div>
+          <label class="field"><span class="lbl">JOB NO <em>자동</em></span>
+            <input class="inp" id="f-jobNo" type="text" placeholder="JMD-261216-01" />
+          </label>
+          <div class="field">
+            <span class="lbl">J.CODE</span>
+            <div class="chips" id="jcode-chips">
+              <button type="button" class="chip" data-jc="수리">수리</button>
+              <button type="button" class="chip" data-jc="검사">검사</button>
+              <button type="button" class="chip" data-jc="설치">설치</button>
+              <button type="button" class="chip" data-jc="유지보수">유지보수</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">2</span> 작업자 · 서명</div>
+        <div class="panel-body">
+          <div class="worker">
+            <div class="worker-top"><span class="tag">작업자</span><input class="inp" id="f-worker1" type="text" placeholder="신지철" /></div>
+            <div class="sign-box" id="sign1-box">
+              <canvas id="sign1"></canvas>
+              <div class="sign-foot"><span class="who">손가락 또는 마우스로 서명</span><button type="button" class="sign-clear" onclick="clearSign('sign1')">지우기</button></div>
+            </div>
+          </div>
+          <div class="worker">
+            <div class="worker-top"><span class="tag" style="background:#f3f4f6;border-color:#e5e7eb;color:#4b5563;">작업자 2</span><input class="inp" id="f-worker2" type="text" placeholder="보조 작업자 (선택)" /></div>
+            <div class="sign-box" id="sign2-box">
+              <canvas id="sign2"></canvas>
+              <div class="sign-foot"><span class="who">보조 작업자 서명 (선택)</span><button type="button" class="sign-clear" onclick="clearSign('sign2')">지우기</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">3</span> SERVICE 시간 <span class="right">소요시간 자동</span></div>
+        <div class="panel-body">
+          <div class="trow" data-row="0">
+            <div class="trow-head"><span class="n">1회차</span><button type="button" class="btn-mini" data-auto="0">소요시간 자동</button></div>
+            <div class="grid3">
+              <label class="field"><span class="lbl">날짜</span><input class="inp" type="date" data-k="date" data-row="0" /></label>
+              <label class="field"><span class="lbl">개시</span><input class="inp" type="time" data-k="start" data-row="0" /></label>
+              <label class="field"><span class="lbl">종료</span><input class="inp" type="time" data-k="end" data-row="0" /></label>
+            </div>
+            <div class="grid3">
+              <label class="field"><span class="lbl">소요시간(H)</span><input class="inp num" type="text" inputmode="decimal" data-k="dur" data-row="0" placeholder="자동" /></label>
+              <label class="field"><span class="lbl">대기(H)</span><input class="inp num" type="text" inputmode="decimal" data-k="wait" data-row="0" placeholder="-" /></label>
+              <label class="field"><span class="lbl">비고</span><input class="inp" type="text" data-k="note" data-row="0" placeholder="-" /></label>
+            </div>
+          </div>
+          <div class="trow" data-row="1">
+            <div class="trow-head"><span class="n">2회차</span><button type="button" class="btn-mini" data-auto="1">소요시간 자동</button></div>
+            <div class="grid3">
+              <label class="field"><span class="lbl">날짜</span><input class="inp" type="date" data-k="date" data-row="1" /></label>
+              <label class="field"><span class="lbl">개시</span><input class="inp" type="time" data-k="start" data-row="1" /></label>
+              <label class="field"><span class="lbl">종료</span><input class="inp" type="time" data-k="end" data-row="1" /></label>
+            </div>
+            <div class="grid3">
+              <label class="field"><span class="lbl">소요시간(H)</span><input class="inp num" type="text" inputmode="decimal" data-k="dur" data-row="1" placeholder="자동" /></label>
+              <label class="field"><span class="lbl">대기(H)</span><input class="inp num" type="text" inputmode="decimal" data-k="wait" data-row="1" placeholder="-" /></label>
+              <label class="field"><span class="lbl">비고</span><input class="inp" type="text" data-k="note" data-row="1" placeholder="-" /></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">4</span> REPORT · 특기사항</div>
+        <div class="panel-body">
+          <div class="form-actions" style="margin-bottom:9px;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="fillPM()" style="flex:1;">정기점검 기본문구 넣기</button>
+          </div>
+          <label class="field"><span class="lbl">REPORT 제목</span>
+            <input class="inp" id="f-reportTitle" type="text" placeholder="예: 12월 정기 점검" />
+          </label>
+          <label class="field"><span class="lbl">REPORT 내용</span>
+            <textarea class="txt tall" id="f-reportBody" placeholder="예)&#10;1. Cal 진행&#10;2. Log 확인&#10;3. Data 백업&#10;4. Fan 청소&#10;5. 이미지 아티팩트 점검"></textarea>
+          </label>
+          <label class="field"><span class="lbl">특기 사항</span>
+            <textarea class="txt" id="f-special" placeholder="예: Cal 현재는 사라짐. 추후 발생 시 디텍터 보드 교환 필요(비용 발생)"></textarea>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">5</span> 수리 부품 <span class="right">6칸</span></div>
+        <div class="panel-body">
+          <div class="plist" id="parts-form"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">6</span> 청구내역</div>
+        <div class="panel-body">
+          <div class="grid3">
+            <label class="field"><span class="lbl">부품대</span><input class="inp num" id="f-priceParts" type="number" inputmode="numeric" placeholder="-" /></label>
+            <label class="field"><span class="lbl">기술료</span><input class="inp num" id="f-priceLabor" type="number" inputmode="numeric" placeholder="-" /></label>
+            <label class="field"><span class="lbl">기타(출장경비)</span><input class="inp num" id="f-priceEtc" type="number" inputmode="numeric" placeholder="-" /></label>
+          </div>
+          <div class="field">
+            <span class="lbl">V.A.T</span>
+            <div class="vat-modes" id="vat-modes">
+              <button type="button" data-vat="auto">10% 자동</button>
+              <button type="button" data-vat="exempt">면세</button>
+              <button type="button" data-vat="manual">직접입력</button>
+            </div>
+            <input class="inp num" id="f-vatManual" type="number" inputmode="numeric" placeholder="V.A.T 직접입력" style="display:none;" />
+          </div>
+          <p class="save-state" style="text-align:left;color:#6b7280;">합계·V.A.T·총액은 자동 계산됩니다. 금액을 비우면 리포트도 빈칸으로 나갑니다.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><span class="num">7</span> 병원요구사항 · 확인 서명</div>
+        <div class="panel-body">
+          <label class="field"><span class="lbl">병원요구사항</span>
+            <textarea class="txt" id="f-request" placeholder="예: 다음 점검 시 튜브 상태 확인 요청"></textarea>
+          </label>
+          <label class="field"><span class="lbl">확인자 성명</span>
+            <input class="inp" id="f-customerName" type="text" placeholder="예: 김○○ 팀장" />
+          </label>
+          <div class="sign-box" id="signC-box">
+            <canvas id="signC"></canvas>
+            <div class="sign-foot"><span class="who">병원 담당자 확인 서명</span><button type="button" class="sign-clear" onclick="clearSign('signC')">지우기</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" onclick="fillSample()">예시 채우기</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn" onclick="resetAll()">초기화</button>
+      </div>
+      <div class="save-state" id="save-state"></div>
+
+      <div class="pdf-ready" id="pdf-ready">
+        PDF가 준비되었습니다. 아래 버튼을 누르면 저장하거나 공유할 수 있습니다.
+        <a id="pdf-dl" href="#" download="report.pdf">⬇️ PDF 저장 / 공유</a>
+      </div>
+
+      <div class="hist">
+        <div class="panel">
+          <div class="panel-head"><span class="num" style="background:#6b7280;">↺</span> 최근 작성 내역 <span class="right">최대 8건</span></div>
+          <div class="panel-body" id="hist-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= A4 리포트 ================= -->
+  <section class="preview-pane">
+    <div class="preview-head no-print">
+      <h2>A4 리포트</h2><span class="tag">REAL-TIME</span>
+      <span class="spacer"></span>
+      <span class="note">인쇄 시 폼은 빠지고 이 리포트만 A4 1장으로 나갑니다</span>
+    </div>
+
+    <div class="sheet-wrap" id="sheet-wrap">
+      <div class="sheet-scale" id="sheet-scale">
+        <article class="sheet" id="sheet">
+          <div class="sh">
+            <div class="sh-logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+            <div class="sh-co">
+              <div class="nm">제이컴퍼니MD<span>JcompanyMD</span></div>
+              <div class="tagline">CT · MRI 유지보수 · 긴급 수리 · 장비 판매·매입 전문</div>
+            </div>
+            <div class="sh-contact">
+              <div><b>032-552-1339</b> (대표) · <b>010-3937-0468</b> (긴급)</div>
+              <div class="site">jcompanymd.github.io</div>
+              <div>서울 노원구 공릉로41라길 4, B01호</div>
+            </div>
+          </div>
+
+          <div class="sh-title">
+            <div class="t">SERVICE <em>REPORT</em></div>
+            <div class="kr">현장 서비스 리포트</div>
+          </div>
+
+          <div class="sh-body">
+            <!-- 기본 정보 -->
+            <table class="g base">
+              <colgroup><col style="width:12%" /><col style="width:38%" /><col style="width:12%" /><col style="width:38%" /></colgroup>
+              <tr>
+                <th>병원명</th><td id="p-hospital" class="ph-empty">-</td>
+                <th>MODEL</th><td id="p-model" class="ph-empty">-</td>
+              </tr>
+              <tr>
+                <th>S/N</th><td id="p-sn" class="ph-empty">-</td>
+                <th>JOB NO</th><td id="p-jobNo" class="ph-empty">-</td>
+              </tr>
+              <tr>
+                <th>작업자</th>
+                <td><div class="wk"><span class="name" id="p-worker1">신지철</span><span class="sg"><img id="p-sign1" alt="" style="display:none;" /><span class="lbl" id="p-sign1-lb">(SIGN)</span></span></div></td>
+                <th>작업자</th>
+                <td><div class="wk"><span class="name" id="p-worker2">-</span><span class="sg"><img id="p-sign2" alt="" style="display:none;" /><span class="lbl" id="p-sign2-lb">(SIGN)</span></span></div></td>
+              </tr>
+              <tr>
+                <th>J.CODE</th>
+                <td colspan="3">
+                  <div class="jcode" id="p-jcode">
+                    <span class="jc" data-jc="수리">수리</span><span class="jc-sep">/</span>
+                    <span class="jc" data-jc="검사">검사</span><span class="jc-sep">/</span>
+                    <span class="jc" data-jc="설치">설치</span><span class="jc-sep">/</span>
+                    <span class="jc" data-jc="유지보수">유지보수</span>
+                  </div>
+                </td>
+              </tr>
+            </table>
+
+            <!-- SERVICE 시간 -->
+            <table class="g time" style="margin-top:-0.35mm;">
+              <colgroup><col style="width:13%" /><col style="width:16%" /><col style="width:16%" /><col style="width:14%" /><col style="width:12%" /><col style="width:29%" /></colgroup>
+              <tr class="h"><td>SERVICE 시간</td><td>개 시</td><td>종 료</td><td>소요시간</td><td>대 기</td><td>비 고</td></tr>
+              <tr>
+                <td id="p-date1" class="c">-</td><td id="p-start1" class="c">-</td><td id="p-end1" class="c">-</td>
+                <td id="p-dur1" class="c">-</td><td id="p-wait1" class="c">-</td><td id="p-note1" class="note">-</td>
+              </tr>
+              <tr>
+                <td id="p-date2" class="c">-</td><td id="p-start2" class="c">-</td><td id="p-end2" class="c">-</td>
+                <td id="p-dur2" class="c">-</td><td id="p-wait2" class="c">-</td><td id="p-note2" class="note">-</td>
+              </tr>
+            </table>
+
+            <!-- REPORT + 특기사항 -->
+            <div class="mid">
+              <div class="rp">
+                <div class="rp-head"><span class="k">REPORT :</span><span class="ttl" id="p-reportTitle">-</span></div>
+                <div class="rp-body" id="p-reportBody"></div>
+              </div>
+              <div class="sp">
+                <div class="sp-head">특기 사항</div>
+                <div class="sp-body" id="p-special"></div>
+              </div>
+            </div>
+
+            <!-- 수리 부품 -->
+            <table class="g parts" style="margin-top:-0.35mm;">
+              <colgroup>
+                <col style="width:8%" /><col style="width:21%" /><col style="width:19%" /><col style="width:6%" />
+                <col style="width:21%" /><col style="width:19%" /><col style="width:6%" />
+              </colgroup>
+              <tr class="h">
+                <td rowspan="4" class="vlabel">수리부품</td>
+                <td>PART NAME</td><td>PART NO</td><td>EA</td>
+                <td>PART NAME</td><td>PARTS NO</td><td>EA</td>
+              </tr>
+              <tr><td class="fld" id="p-part-a1"></td><td class="fld" id="p-part-b1"></td><td class="fld c" id="p-part-c1"></td><td class="fld" id="p-part-a4"></td><td class="fld" id="p-part-b4"></td><td class="fld c" id="p-part-c4"></td></tr>
+              <tr><td class="fld" id="p-part-a2"></td><td class="fld" id="p-part-b2"></td><td class="fld c" id="p-part-c2"></td><td class="fld" id="p-part-a5"></td><td class="fld" id="p-part-b5"></td><td class="fld c" id="p-part-c5"></td></tr>
+              <tr><td class="fld" id="p-part-a3"></td><td class="fld" id="p-part-b3"></td><td class="fld c" id="p-part-c3"></td><td class="fld" id="p-part-a6"></td><td class="fld" id="p-part-b6"></td><td class="fld c" id="p-part-c6"></td></tr>
+            </table>
+
+            <!-- 청구내역 + 병원요구사항 -->
+            <table class="bill" style="margin-top:-0.35mm;">
+              <colgroup><col style="width:23%" /><col style="width:29%" /><col style="width:48%" /></colgroup>
+              <tr class="hh"><th>청 구 내 역</th><th>금 액 (원)</th><th rowspan="7" rowspan="7" class="req">
+                <div class="req-in">
+                  <div class="req-t">병원요구사항</div>
+                  <div class="req-b" id="p-request"></div>
+                  <div class="req-s"><span class="lb">성명 :</span><span class="nm" id="p-customerName">-</span><span class="sg"><img id="p-signC" alt="" style="display:none;" /><span class="lbl" id="p-signC-lb">(SIGN)</span></span></div>
+                </div>
+              </th></tr>
+              <tr><th class="lb">부 품 대</th><td class="amt" id="p-priceParts"></td></tr>
+              <tr><th class="lb">기 술 료</th><td class="amt" id="p-priceLabor"></td></tr>
+              <tr><th class="lb">기타(출장경비)</th><td class="amt" id="p-priceEtc"></td></tr>
+              <tr><th class="lb">청구금액 합계</th><td class="amt" id="p-subtotal"></td></tr>
+              <tr><th class="lb">V . A . T</th><td class="amt" id="p-vat"></td></tr>
+              <tr class="total-row"><th class="lb">총 청 구 금 액</th><td class="amt" id="p-total"></td></tr>
+            </table>
+          </div>
+
+          <div class="sheet-foot">
+            <div><b>양식 : 시정-003(V1)</b></div>
+            <div>제이컴퍼니MD · ☎ 032-552-1339 · 📞 010-3937-0468 · sjc0468@naver.com</div>
+            <div><b>A4 (210X297mm)</b></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="actionbar no-print">
+  <button type="button" class="btn btn-outline" onclick="printReport()">🖨️ 바로 인쇄</button>
+  <button type="button" class="btn btn-primary" id="pdf-bottom" onclick="makePDF()">⬇️ PDF 다운로드</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="vendor/html2pdf.bundle.min.js"></script>
+<script>
+/* ================================================================
+   제이컴퍼니MD SERVICE REPORT (시정-003(V1)) — 입력 · A4 렌더 · 인쇄 · PDF
+   ================================================================ */
+const IN_APP = document.documentElement.dataset.mode === "app";
+const LS_KEY = "jmd_service_report_v1";
+const HIST_KEY = "jmd_service_report_history_v1";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const txt = (s) => String(s == null ? "" : s).trim();
+
+const blankRow = () => ({ date: "", start: "", end: "", dur: "", durAuto: true, wait: "", note: "" });
+const DEFAULTS = () => ({
+  hospital: "", model: "", sn: "", jobNo: "", jcode: "유지보수",
+  worker1: "신지철", worker2: "",
+  rows: [blankRow(), blankRow()],
+  reportTitle: "", reportBody: "", special: "",
+  parts: Array.from({ length: 6 }, () => ({ name: "", pn: "", ea: "" })),
+  priceParts: "", priceLabor: "", priceEtc: "",
+  vatMode: "auto", vatManual: "",
+  request: "", customerName: "",
+  sign1: "", sign2: "", signC: ""
+});
+let S = DEFAULTS();
+
+/* ---------- 날짜·숫자 유틸 ---------- */
+const pad2 = (n) => String(n).padStart(2, "0");
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; };
+const yymmdd = (iso) => { const d = txt(iso) || todayISO(); return d.slice(2).replace(/-/g, ""); };
+const slashDate = (iso) => txt(iso) ? txt(iso).replace(/-/g, "/") : "";
+const fmtNum = (v) => {
+  const s = txt(v);
+  if (!s) return "";
+  const n = Number(String(s).replace(/[^\d.-]/g, ""));
+  if (!isFinite(n)) return "";
+  return n.toLocaleString("ko-KR");
+};
+const hhmm = (t) => txt(t);
+const numOrNull = (v) => { const s = txt(v); if (!s) return null; const n = Number(String(s).replace(/[^\d.-]/g, "")); return isFinite(n) ? n : null; };
+
+function durHours(start, end) {
+  const a = hhmm(start), b = hhmm(end);
+  if (!a || !b) return "";
+  const toMin = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  let d = toMin(b) - toMin(a);
+  if (d < 0) d += 24 * 60;
+  const h = d / 60;
+  return (Math.round(h * 10) / 10).toString();
+}
+
+/* ---------- 금액 계산 ---------- */
+function bill() {
+  const p = numOrNull(S.priceParts), l = numOrNull(S.priceLabor), e = numOrNull(S.priceEtc);
+  const any = [p, l, e].some((v) => v !== null);
+  if (!any) return { sub: null, vat: null, total: null, vatText: "" };
+  const sub = (p || 0) + (l || 0) + (e || 0);
+  let vat = null, vatText = "";
+  if (S.vatMode === "auto") { vat = Math.round(sub * 0.1); vatText = fmtNum(vat); }
+  else if (S.vatMode === "exempt") { vat = 0; vatText = "면세"; }
+  else { const m = numOrNull(S.vatManual); vat = m === null ? 0 : m; vatText = m === null ? "" : fmtNum(m); }
+  const total = sub + (vat || 0);
+  return { sub, vat, total, vatText };
+}
+
+/* ---------- 렌더 ---------- */
+function render() {
+  // 기본 정보
+  setCell("p-hospital", S.hospital, "병원명 미입력");
+  setCell("p-model", S.model);
+  setCell("p-sn", S.sn);
+  setCell("p-jobNo", S.jobNo);
+
+  $("p-worker1").textContent = txt(S.worker1) || "*";
+  $("p-worker2").textContent = txt(S.worker2) || "-";
+  setSignImg("p-sign1", S.sign1, "p-sign1-lb");
+  setSignImg("p-sign2", S.sign2, "p-sign2-lb");
+
+  document.querySelectorAll("#p-jcode .jc").forEach((el) => el.classList.toggle("on", el.dataset.jc === S.jcode));
+
+  // 시간
+  S.rows.forEach((r, i) => {
+    const n = i + 1;
+    $("p-date" + n).textContent = slashDate(r.date) || "-";
+    $("p-start" + n).textContent = txt(r.start) || "/";
+    $("p-end" + n).textContent = txt(r.end) || "/";
+    $("p-dur" + n).textContent = txt(r.dur) ? txt(r.dur) + " H" : "H";
+    $("p-wait" + n).textContent = txt(r.wait) ? txt(r.wait) + " H" : "H";
+    $("p-note" + n).textContent = txt(r.note) || "";
+  });
+
+  // REPORT
+  $("p-reportTitle").textContent = txt(S.reportTitle) || "-";
+  $("p-reportBody").innerHTML = txt(S.reportBody) ? esc(S.reportBody) : '<span class="ph-empty">기재 사항 없음</span>';
+  $("p-special").innerHTML = txt(S.special) ? esc(S.special) : "";
+
+  // 수리 부품 (좌 3행 = 1~3, 우 3행 = 4~6)
+  for (let i = 0; i < 6; i++) {
+    const p = S.parts[i] || { name: "", pn: "", ea: "" };
+    setCell("p-part-a" + (i + 1), p.name);
+    setCell("p-part-b" + (i + 1), p.pn, "", "ph-empty");
+    setCell("p-part-c" + (i + 1), p.ea);
+  }
+
+  // 청구내역
+  const b = bill();
+  $("p-priceParts").textContent = fmtNum(S.priceParts);
+  $("p-priceLabor").textContent = fmtNum(S.priceLabor);
+  $("p-priceEtc").textContent = fmtNum(S.priceEtc);
+  $("p-subtotal").textContent = b.sub === null ? "" : fmtNum(b.sub);
+  $("p-vat").textContent = b.sub === null ? "" : b.vatText;
+  $("p-total").textContent = b.total === null ? "" : fmtNum(b.total);
+
+  // 병원요구사항
+  $("p-request").innerHTML = txt(S.request) ? esc(S.request) : "";
+  $("p-customerName").textContent = txt(S.customerName) || "-";
+  setSignImg("p-signC", S.signC, "p-signC-lb");
+}
+
+function setCell(id, val, placeholder) {
+  const el = $(id); if (!el) return;
+  const v = txt(val);
+  el.textContent = v || (placeholder || "");
+  el.classList.toggle("ph-empty", !v);
+}
+function setSignImg(imgId, data, lblId) {
+  const img = $(imgId), lbl = lblId ? $(lblId) : null;
+  if (data) {
+    img.src = data; img.style.display = "block";
+    if (lbl) lbl.style.display = "none";
+  } else {
+    img.removeAttribute("src"); img.style.display = "none";
+    if (lbl) lbl.style.display = "inline";
+  }
+}
+
+/* ---------- 폼 바인딩 ---------- */
+function bind(id, key, after) {
+  const el = $(id);
+  el.value = S[key] == null ? "" : S[key];
+  el.addEventListener("input", () => { S[key] = el.value; if (after) after(); render(); save(); });
+}
+
+function bindTimeRows() {
+  document.querySelectorAll(".trow").forEach((rowEl) => {
+    const i = Number(rowEl.dataset.row);
+    rowEl.querySelectorAll("input[data-k]").forEach((inp) => {
+      const k = inp.dataset.k;
+      inp.value = S.rows[i][k] == null ? "" : S.rows[i][k];
+      inp.addEventListener("input", () => {
+        S.rows[i][k] = inp.value;
+        if (k === "start" || k === "end") {
+          if (S.rows[i].durAuto) {
+            S.rows[i].dur = durHours(S.rows[i].start, S.rows[i].end);
+            const dEl = rowEl.querySelector('input[data-k="dur"]');
+            if (dEl) dEl.value = S.rows[i].dur;
+          }
+        }
+        if (k === "dur" && inp.value !== durHours(S.rows[i].start, S.rows[i].end)) {
+          S.rows[i].durAuto = false;
+          syncAutoBtn(i);
+        }
+        render(); save();
+      });
+    });
+    const autoBtn = rowEl.querySelector(".btn-mini");
+    autoBtn.addEventListener("click", () => {
+      S.rows[i].durAuto = true;
+      S.rows[i].dur = durHours(S.rows[i].start, S.rows[i].end);
+      const dEl = rowEl.querySelector('input[data-k="dur"]');
+      if (dEl) dEl.value = S.rows[i].dur;
+      syncAutoBtn(i);
+      render(); save();
+    });
+  });
+}
+function syncAutoBtn(i) {
+  const btn = document.querySelector(`.trow[data-row="${i}"] .btn-mini`);
+  if (!btn) return;
+  btn.classList.toggle("on", !!S.rows[i].durAuto);
+  btn.textContent = S.rows[i].durAuto ? "소요시간 자동 ✓" : "다시 자동";
+}
+
+function initJcode() {
+  document.querySelectorAll("#jcode-chips .chip").forEach((b) => {
+    b.classList.toggle("on", b.dataset.jc === S.jcode);
+    b.addEventListener("click", () => {
+      S.jcode = b.dataset.jc;
+      document.querySelectorAll("#jcode-chips .chip").forEach((x) => x.classList.toggle("on", x === b));
+      render(); save();
+    });
+  });
+}
+
+/* ---------- 수리 부품 ---------- */
+function renderPartsForm() {
+  const wrap = $("parts-form");
+  wrap.innerHTML = "";
+  S.parts.forEach((p, i) => {
+    const row = document.createElement("div");
+    row.className = "prow";
+    row.innerHTML =
+      `<input class="inp" data-i="${i}" data-k="name" placeholder="PART NAME ${i + 1}" value="${esc(p.name || "")}" />` +
+      `<input class="inp" data-i="${i}" data-k="pn" placeholder="PART NO" value="${esc(p.pn || "")}" />` +
+      `<input class="inp num" data-i="${i}" data-k="ea" placeholder="EA" value="${esc(p.ea || "")}" />`;
+    wrap.appendChild(row);
+  });
+  wrap.querySelectorAll("input").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      S.parts[Number(inp.dataset.i)][inp.dataset.k] = inp.value;
+      render(); save();
+    });
+  });
+}
+
+/* ---------- 서명 패드 ---------- */
+const pads = {};
+function initPad(id) {
+  const canvas = $(id);
+  const box = $(id + "-box");
+  const ctx = canvas.getContext("2d");
+  let drawing = false, last = null, ink = false;
+
+  const resize = () => {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const prev = S[id] || null;
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.1; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#0f172a";
+    if (prev) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = prev; }
+  };
+  const pos = (e) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const start = (e) => {
+    drawing = true; last = pos(e);
+    canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+    ctx.beginPath(); ctx.moveTo(last.x + 0.1, last.y + 0.1); ctx.lineTo(last.x, last.y); ctx.stroke();
+    ink = true; box.classList.add("filled");
+  };
+  const move = (e) => {
+    if (!drawing) return;
+    const p = pos(e);
+    ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); last = p;
+  };
+  const end = () => {
+    if (!drawing) return;
+    drawing = false;
+    if (ink) { S[id] = canvas.toDataURL("image/png"); render(); save(); }
+  };
+  canvas.addEventListener("pointerdown", start);
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+  canvas.addEventListener("pointerleave", end);
+  window.addEventListener("resize", resize);
+  pads[id] = { canvas, ctx, resize, setInk: (v) => { ink = v; } };
+  resize();
+  if (S[id]) {
+    const img = new Image(); const r = canvas.getBoundingClientRect();
+    img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height);
+    img.src = S[id];
+    ink = true; box.classList.add("filled");
+  }
+}
+function clearSign(id) {
+  const pad = pads[id]; if (!pad) return;
+  const r = pad.canvas.getBoundingClientRect();
+  pad.ctx.clearRect(0, 0, r.width, r.height);
+  S[id] = ""; pad.setInk(false);
+  $(id + "-box").classList.remove("filled");
+  render(); save();
+}
+
+/* ---------- 저장 / 불러오기 ---------- */
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      const t = new Date();
+      const el = $("save-state");
+      el.textContent = `임시저장됨 · ${pad2(t.getHours())}:${pad2(t.getMinutes())}`;
+      el.classList.add("on");
+    } catch (e) {}
+  }, 350);
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(LS_KEY);
+    if (!raw) return false;
+    const o = JSON.parse(raw);
+    const d = DEFAULTS();
+    S = Object.assign(d, o || {});
+    if (!Array.isArray(S.rows) || S.rows.length !== 2) S.rows = [blankRow(), blankRow()];
+    S.rows = S.rows.map((r) => Object.assign(blankRow(), r || {}));
+    if (!Array.isArray(S.parts) || S.parts.length !== 6) {
+      const p = Array.from({ length: 6 }, (_, i) => (S.parts && S.parts[i]) || { name: "", pn: "", ea: "" });
+      S.parts = p;
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+/* 최근 작성 내역 */
+function histRead() {
+  try { return JSON.parse(localStorage.getItem(HIST_KEY) || "[]"); } catch (e) { return []; }
+}
+function histWrite(list) {
+  try { localStorage.setItem(HIST_KEY, JSON.stringify(list)); } catch (e) {}
+}
+function histRender() {
+  const list = histRead();
+  const box = $("hist-list");
+  if (!list.length) { box.innerHTML = '<div class="hist-empty">아직 저장된 내역이 없습니다. PDF·인쇄할 때 자동으로 남습니다.</div>'; return; }
+  box.innerHTML = list.map((h) => {
+    const d = new Date(h.at);
+    return `<button type="button" class="hist-item" data-id="${h.id}">
+      <span><b>${esc(h.label || "제목 없음")}</b> · ${esc(h.sub || "")}</span>
+      <span class="when">${pad2(d.getMonth() + 1)}/${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}</span>
+    </button>`;
+  }).join("");
+  box.querySelectorAll(".hist-item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const rec = histRead().find((x) => x.id === btn.dataset.id);
+      if (!rec) return;
+      S = Object.assign(DEFAULTS(), rec.data);
+      S.rows = (S.rows || []).map((r) => Object.assign(blankRow(), r));
+      syncForm();
+      save();
+      showToast("저장한 내역을 불러왔습니다");
+    });
+  });
+}
+function histSave() {
+  const label = txt(S.hospital) || "병원명 없음";
+  const sub = [txt(S.reportTitle), S.rows[0] && slashDate(S.rows[0].date)].filter(Boolean).join(" · ");
+  const list = histRead();
+  const id = "h" + Date.now();
+  list.unshift({ id, at: new Date().toISOString(), label, sub, data: JSON.parse(JSON.stringify(S)) });
+  histWrite(list.slice(0, 8));
+  histRender();
+}
+
+let resetArmed = false, resetTimer = null;
+function resetAll() {
+  const btn = $("reset-btn");
+  if (!resetArmed) {
+    resetArmed = true; btn.textContent = "한 번 더 누르면 초기화"; btn.style.color = "#dc2626";
+    resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = "초기화"; btn.style.color = ""; }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer); resetArmed = false;
+  btn.textContent = "초기화"; btn.style.color = "";
+  S = DEFAULTS();
+  S.rows[0].date = todayISO();
+  S.jobNo = "JMD-" + yymmdd(todayISO()) + "-01";
+  try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  syncForm(); save();
+  showToast("입력 내용을 초기화했습니다");
+}
+
+function syncForm() {
+  const map = {
+    "f-hospital": "hospital", "f-model": "model", "f-sn": "sn", "f-jobNo": "jobNo",
+    "f-worker1": "worker1", "f-worker2": "worker2",
+    "f-reportTitle": "reportTitle", "f-reportBody": "reportBody", "f-special": "special",
+    "f-priceParts": "priceParts", "f-priceLabor": "priceLabor", "f-priceEtc": "priceEtc",
+    "f-vatManual": "vatManual", "f-request": "request", "f-customerName": "customerName"
+  };
+  Object.entries(map).forEach(([id, k]) => { if ($(id)) $(id).value = S[k] == null ? "" : S[k]; });
+  document.querySelectorAll("#jcode-chips .chip").forEach((b) => b.classList.toggle("on", b.dataset.jc === S.jcode));
+  document.querySelectorAll("#vat-modes button").forEach((b) => b.classList.toggle("on", b.dataset.vat === S.vatMode));
+  $("f-vatManual").style.display = S.vatMode === "manual" ? "block" : "none";
+
+  document.querySelectorAll(".trow").forEach((rowEl) => {
+    const i = Number(rowEl.dataset.row);
+    rowEl.querySelectorAll("input[data-k]").forEach((inp) => {
+      inp.value = S.rows[i][inp.dataset.k] == null ? "" : S.rows[i][inp.dataset.k];
+    });
+    syncAutoBtn(i);
+  });
+  renderPartsForm();
+
+  ["sign1", "sign2", "signC"].forEach((id) => {
+    const pad = pads[id]; if (!pad) return;
+    const r = pad.canvas.getBoundingClientRect();
+    pad.ctx.clearRect(0, 0, r.width, r.height);
+    pad.setInk(false);
+    $(id + "-box").classList.remove("filled");
+    if (S[id]) {
+      const img = new Image();
+      img.onload = () => pad.ctx.drawImage(img, 0, 0, r.width, r.height);
+      img.src = S[id];
+      pad.setInk(true); $(id + "-box").classList.add("filled");
+    }
+  });
+  render(); histRender(); fitPreview();
+}
+
+/* ---------- 예시 · 기본문구 ---------- */
+const PM_TEXT = "1. Cal 진행\n2. Log 확인\n3. Data 백업\n4. Fan 청소\n5. 이미지 아티팩트 점검";
+function fillPM() {
+  if (!txt(S.reportBody)) S.reportTitle = S.reportTitle || "정기 점검";
+  S.reportBody = PM_TEXT;
+  $("f-reportBody").value = S.reportBody;
+  $("f-reportTitle").value = S.reportTitle;
+  render(); save();
+  showToast("정기점검 기본문구를 넣었습니다 — 필요 없는 항목은 지우세요");
+}
+function fillSample() {
+  S.hospital = "마디세상병원";
+  S.model = "Aquilion Lightning";
+  S.sn = "2MB1234567";
+  S.jcode = "유지보수";
+  S.worker1 = "신지철";
+  S.rows[0] = Object.assign(blankRow(), { date: "2026-12-16", start: "10:00", end: "12:30", wait: "0.5", note: "" });
+  S.rows[0].durAuto = true;
+  S.rows[0].dur = durHours(S.rows[0].start, S.rows[0].end);
+  S.rows[1] = blankRow();
+  S.jobNo = "JMD-" + yymmdd("2026-12-16") + "-01";
+  S.reportTitle = "12월 정기 점검";
+  S.reportBody = "1. Cal 진행\n2. Log 확인\n3. Data 백업\n4. Fan청소\n5. 이미지 줄 링 아트팩트";
+  S.special = "Cal 현재는 사라짐.\n추후 발생시 디텍터 보드 교환 필요 비용 발생";
+  S.parts = Array.from({ length: 6 }, () => ({ name: "", pn: "", ea: "" }));
+  S.priceParts = ""; S.priceLabor = ""; S.priceEtc = "";
+  S.request = ""; S.customerName = "";
+  syncForm(); save();
+  showToast("마디세상병원 12월 정기점검 예시를 채웠습니다");
+}
+
+/* ---------- 토스트 ---------- */
+function showToast(msg) {
+  const t = $("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("on"), 2800);
+}
+
+/* ---------- 미리보기 스케일 ---------- */
+const SHEET_W_PX = 794;
+function fitPreview() {
+  const wrap = $("sheet-wrap"), sc = $("sheet-scale"), sheet = $("sheet");
+  const avail = wrap.clientWidth;
+  if (!avail) return;
+  const scale = Math.min(1, avail / SHEET_W_PX);
+  sc.style.transform = `scale(${scale})`;
+  wrap.style.height = Math.round(sheet.offsetHeight * scale) + "px";
+  wrap.style.overflow = "hidden";
+}
+window.addEventListener("resize", fitPreview);
+
+/* ---------- 인쇄 · PDF ---------- */
+function pdfName() {
+  const hosp = txt(S.hospital).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "");
+  const d = (txt(S.rows[0].date) || todayISO()).replace(/-/g, "");
+  return `JMD_SERVICE_REPORT_${hosp || "제이컴퍼니MD"}_${d}.pdf`;
+}
+function printReport() {
+  histSave();
+  fitPreview();
+  window.print();
+}
+function setBusy(on) {
+  document.querySelectorAll("#pdf-top, #pdf-bottom").forEach((b) => {
+    b.disabled = on;
+    if (on) { b.dataset.label = b.textContent; b.textContent = "PDF 만드는 중…"; }
+    else if (b.dataset.label) b.textContent = b.dataset.label;
+  });
+}
+async function makePDF() {
+  if (typeof html2pdf === "undefined") { showToast("PDF 라이브러리를 불러오지 못했습니다. 「바로 인쇄」→ PDF로 저장을 이용해 주세요."); return; }
+  histSave();
+  setBusy(true);
+  const sc = $("sheet-scale"), wrap = $("sheet-wrap");
+  const prevScroll = window.scrollY;
+  document.body.classList.add("capturing");
+  document.documentElement.classList.add("capturing");
+  window.scrollTo(0, 0);
+  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  try {
+    if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
+    const el = $("sheet");
+    const opt = {
+      margin: 0,
+      filename: pdfName(),
+      image: { type: "jpeg", quality: 0.98 },
+      html2canvas: {
+        scale: 2.6, useCORS: true, backgroundColor: "#ffffff", imageTimeout: 15000
+      },
+      jsPDF: { unit: "mm", format: "a4", orientation: "portrait", compress: true },
+      pagebreak: { mode: ["css", "legacy"], avoid: ["table", ".mid", ".req-in"] }
+    };
+    if (IN_APP) {
+      const blob = await html2pdf().set(opt).from(el).outputPdf("blob");
+      const a = $("pdf-dl");
+      a.href = URL.createObjectURL(blob);
+      a.download = pdfName();
+      $("pdf-ready").classList.add("on");
+      $("pdf-ready").scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast("PDF가 준비되었습니다 — 아래 버튼을 눌러 저장하세요");
+    } else {
+      await html2pdf().set(opt).from(el).save();
+      showToast("PDF 파일을 다운로드했습니다");
+    }
+  } catch (err) {
+    console.error(err);
+    showToast("PDF 생성에 실패했습니다. 「바로 인쇄」→ PDF로 저장을 이용해 주세요.");
+  } finally {
+    document.body.classList.remove("capturing");
+    document.documentElement.classList.remove("capturing");
+    window.scrollTo(0, prevScroll);
+    fitPreview(); setBusy(false);
+  }
+}
+
+/* ---------- 초기화 ---------- */
+function init() {
+  const restored = load();
+  if (!S.rows[0].date) S.rows[0].date = todayISO();
+  if (!txt(S.jobNo)) S.jobNo = "JMD-" + yymmdd(S.rows[0].date) + "-01";
+
+  bind("f-hospital", "hospital");
+  bind("f-model", "model");
+  bind("f-sn", "sn");
+  bind("f-jobNo", "jobNo");
+  bind("f-worker1", "worker1");
+  bind("f-worker2", "worker2");
+  bind("f-reportTitle", "reportTitle");
+  bind("f-reportBody", "reportBody");
+  bind("f-special", "special");
+  bind("f-priceParts", "priceParts");
+  bind("f-priceLabor", "priceLabor");
+  bind("f-priceEtc", "priceEtc");
+  bind("f-vatManual", "vatManual");
+  bind("f-request", "request");
+  bind("f-customerName", "customerName");
+
+  initJcode();
+  document.querySelectorAll("#vat-modes button").forEach((b) => {
+    b.classList.toggle("on", b.dataset.vat === S.vatMode);
+    b.addEventListener("click", () => {
+      S.vatMode = b.dataset.vat;
+      document.querySelectorAll("#vat-modes button").forEach((x) => x.classList.toggle("on", x === b));
+      $("f-vatManual").style.display = S.vatMode === "manual" ? "block" : "none";
+      render(); save();
+    });
+  });
+  $("f-vatManual").style.display = S.vatMode === "manual" ? "block" : "none";
+
+  bindTimeRows();
+  S.rows.forEach((r, i) => {
+    if (r.durAuto) {
+      r.dur = durHours(r.start, r.end);
+      const el = document.querySelector(`.trow[data-row="${i}"] input[data-k="dur"]`);
+      if (el) el.value = r.dur;
+    }
+    syncAutoBtn(i);
+  });
+
+  renderPartsForm();
+  ["sign1", "sign2", "signC"].forEach((id) => initPad(id));
+
+  render(); histRender(); fitPreview();
+  setTimeout(fitPreview, 120); setTimeout(fitPreview, 600);
+  setTimeout(fitPreview, 1500);
+
+  if (IN_APP) {
+    document.querySelectorAll('a[href="index.html"]').forEach((a) => { a.href = "prompt:제이컴퍼니MD 홈페이지를 다시 보고 싶어요."; });
+  }
+  if (restored) {
+    const el = $("save-state");
+    el.textContent = "이전에 작성하던 내용을 불러왔습니다";
+    el.classList.add("on");
+  }
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
