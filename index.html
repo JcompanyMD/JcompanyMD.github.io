@@ -916,6 +916,28 @@
     padding: 10px 12px;
   }
 
+  /* 현장 사례 사진 (CASE photos) */
+  .case-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 2px 0 4px;
+  }
+  .case-photos.single { grid-template-columns: 1fr; }
+  .case-photo {
+    margin: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0f172a;
+  }
+  .case-photo.wide { grid-column: 1 / -1; }
+  .case-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   /* Inquiry privacy note (board) */
   .privacy-note {
     font-size: 0.8rem;
@@ -1324,7 +1346,7 @@ const dict = {
     p5d: "안정적 운용을 위한 지속 점검",
     caseTitle: "현장 사례 · 자주 묻는 질문(Q&A)",
     caseSub: "캐논·도시바·필립스 CT·MRI 점검 및 유지보수 참고 안내",
-    caseNote: "현장 점검 경험을 바탕으로 정리한 기술 참고 자료입니다. 장비별 조치 방법과 점검 주기는 모델·설치 환경에 따라 다르므로, 실제 작업 전 제이컴퍼니MD(032-552-1339)로 확인해 주세요.",
+    caseNote: "현장 점검 경험을 바탕으로 정리한 기술 참고 자료입니다. 사진은 제이컴퍼니MD가 직접 진행한 현장 작업 사진이며, 병원명·환자 정보는 모두 가렸습니다. 장비별 조치 방법과 점검 주기는 모델·설치 환경에 따라 다르므로, 실제 작업 전 제이컴퍼니MD(032-552-1339)로 확인해 주세요.",
     ctTitle: "CT · MRI 점검·수리·매입, 지금 바로 편하게 문의하세요",
     ctDesc: "제이컴퍼니MD 신지철 대표가 직접 확인하고 빠르게 답변드립니다.",
     ceo: "신지철 대표",
@@ -1346,7 +1368,7 @@ const dict = {
   en: {
     caseTitle: "Field Cases & FAQ",
     caseSub: "Technical reference for Canon, Toshiba & Philips CT/MRI",
-    caseNote: "Technical reference notes compiled from field service experience. Correct procedures and intervals vary by model and site, so please confirm with J-Company MD (+82 32-552-1339) before work.",
+    caseNote: "Technical reference notes compiled from field service experience. The photos are from J-Company MD's own on-site work; hospital names and patient details are masked. Correct procedures and intervals vary by model and site, so please confirm with J-Company MD (+82 32-552-1339) before work.",
     eyebrow: "CT · MRI SPECIALIST · CANON · TOSHIBA · PHILIPS",
     heroTitle: '15+ Years of Imaging Expertise,<br><span class="accent">CT & MRI</span> Service Partner',
     heroSub: "Specializing in Canon, Toshiba, and Philips CT & MRI maintenance, emergency repair, sales, and equipment buyback. Led by a veteran field engineer with international installation experience.",
@@ -1430,6 +1452,271 @@ const dict = {
    ko 문자열은 HTML 본문과 같은 문구로 유지하세요.
    ===================================================================== */
 const CASE_QNA_ITEMS = [
+  {
+    id: "2026-12-11-ct-table-slide-error",
+    tag: { ko: "현장 수리 사례", en: "Field Repair" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    photos: [
+      { src: "assets/cases/case_01_table_slide_error.jpg", alt: { ko: "CT 테이블 이동 오류(Table stopped in illegal position) 화면", en: "CT table slide error screen (Table stopped in illegal position)" } }
+    ],
+    title: {
+      ko: "CT 테이블 이동 오류(Table stopped in illegal position) — 엔코더·리미트 점검과 복구",
+      en: "CT Table Slide Error (Table stopped in illegal position) — Encoder & Limit Checks"
+    },
+    q: {
+      ko: "촬영 직전에 'Table stopped in illegal position' 오류가 뜨고 스캔이 시작되지 않습니다.",
+      en: "A 'Table stopped in illegal position' error appears and the scan will not start."
+    },
+    a: {
+      ko: "테이블 위치를 인식하는 엔코더 신호와 구동부 상태가 어긋나면 이 오류가 납니다. 테이블을 수동으로 기준 위치에 맞춘 뒤 엔코더·벨트·슬라이드 구동 로그를 확인하면 원인을 좁힐 수 있습니다.",
+      en: "The error appears when the table position feedback (encoder) and the drive do not agree. Returning the table to its reference position by hand and then reviewing the encoder, belt and slide-drive logs narrows the cause."
+    },
+    points: {
+      ko: [
+        "DETAIL(로그) 화면에서 GTS·XC 상태와 'helical scan: last slide move error' 이력을 함께 확인합니다. 오류 코드(예: 0xb1370010)와 발생 조건(스캔 시작·이동 중·정지 후)을 기록해 두면 진단이 빨라집니다.",
+        "테이블을 수동으로 규정 위치로 옮긴 뒤 재기동하고 기준점(Home)을 다시 잡습니다. 같은 위치에서 오류가 반복되면 엔코더 신호와 슬라이드 구동부를 점검합니다.",
+        "테이블 레일 이물질, 벨트 장력, 모터·엔코더 커넥터 체결 상태를 확인합니다. 이동이 무겁거나 소음이 있으면 구동부 마모를 먼저 봅니다."
+      ],
+      en: [
+        "On the DETAIL (log) screen, check the GTS and XC status together with the 'helical scan: last slide move error' history. Recording the code (for example 0xb1370010) and when it happens (at scan start, during movement, after a stop) speeds up diagnosis.",
+        "Move the table to the specified position by hand, restart, and re-home it. If the same position stops it again, inspect the encoder signal and the slide drive.",
+        "Check the table rail for debris, the belt tension, and the motor and encoder connector seating. Heavy movement or noise points first to drive wear."
+      ]
+    },
+    note: {
+      ko: "테이블 기준 위치와 복구 절차는 모델·소프트웨어 버전마다 다르므로 제조사 서비스 매뉴얼을 기준으로 확인해야 합니다.",
+      en: "Reference positions and recovery steps differ by model and software version, so confirm them in the manufacturer's service manual."
+    }
+  },
+  {
+    id: "2026-12-02-ct-rdd-disk-failure",
+    tag: { ko: "현장 수리 사례", en: "Field Repair" },
+    system: { ko: "캐논 · 도시바 CT 워크스테이션", en: "Canon · Toshiba CT Workstation" },
+    photos: [
+      { src: "assets/cases/case_02_rdd_log.jpg", alt: { ko: "Rdd4(RAID) 디스크 BROKEN 상태가 기록된 에러 로그 화면", en: "Error log screen showing an Rdd4 (RAID) disk BROKEN state" } },
+      { src: "assets/cases/case_02_storage.jpg", alt: { ko: "교체 작업을 진행한 스토리지 적재부와 FibreFly 표시등", en: "Storage shelf and FibreFly indicators where the disk was replaced" } }
+    ],
+    title: {
+      ko: "Rdd(RAID) 디스크 고장 — 하드 교체와 재구성으로 저장 안정화",
+      en: "Rdd (RAID) Disk Failure — Hard Disk Replacement and Rebuild"
+    },
+    q: {
+      ko: "영상 저장이 느려지고 재구성 오류가 뜹니다. 하드를 교체해야 하나요?",
+      en: "Image storage got slow and rebuild errors appear — does the disk need replacing?"
+    },
+    a: {
+      ko: "Rdd4(RAID) 구성에서 디스크 한 개가 BROKEN 상태가 되면 재구성이 멈추고 저장·전송이 불안정해집니다. 로그에서 LBA 오류와 BROKEN 디스크를 확인하고, 같은 규격의 하드로 교체한 뒤 재구성과 데이터 검사를 진행합니다.",
+      en: "When one disk in the Rdd4 (RAID) set goes BROKEN, the rebuild stops and storage and transfer become unstable. Confirm the LBA errors and the BROKEN disk in the log, replace it with a matching drive, then run the rebuild and a data check."
+    },
+    points: {
+      ko: [
+        "에러 로그에서 'RAID (RDD4) is running with a missing/broken disk', 'RDD4 Disk 123 is BROKEN', 'MAINTENANCE REQUIRED FOR RDD4' 항목을 확인합니다.",
+        "Read Failure·Transport Error(Timeout) 같은 LBA 오류가 같은 슬롯에서 반복되면 해당 디스크를 교체 대상으로 판단합니다.",
+        "교체 후 재구성이 끝날 때까지 진행률과 완료 여부를 확인하고, 재구성 중에는 불필요한 고부하 작업을 피합니다.",
+        "정기점검 때 디스크 상태와 팬·전원, 스토리지 적재부 먼지를 함께 확인하면 재발을 줄일 수 있습니다."
+      ],
+      en: [
+        "In the error log, check 'RAID (RDD4) is running with a missing/broken disk', 'RDD4 Disk 123 is BROKEN' and 'MAINTENANCE REQUIRED FOR RDD4'.",
+        "When LBA errors such as Read Failure or Transport Error (Timeout) repeat on the same slot, treat that disk as the replacement target.",
+        "After replacement, watch the rebuild until it completes, and avoid unnecessary heavy work while it runs.",
+        "Checking disk status with fan, power and dust at the storage shelf during PM reduces repeats."
+      ]
+    },
+    note: {
+      ko: "RAID 구성과 교체 절차는 모델·구성에 따라 다르며, 교체 전 데이터 백업 여부를 반드시 확인해야 합니다.",
+      en: "RAID configuration and replacement steps differ by model and setup; confirm the data backup status before replacing a disk."
+    }
+  },
+  {
+    id: "2026-11-29-ct-das-communication-error",
+    tag: { ko: "현장 수리 사례", en: "Field Repair" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    photos: [
+      { src: "assets/cases/case_03_das_error.jpg", alt: { ko: "갠트리 데이터 전송부 통신 에러 메시지", en: "Gantry data transfer unit communication error message" }, wide: true },
+      { src: "assets/cases/case_03_transmitter.jpg", alt: { ko: "갠트리 회전부 데이터 전송 보드와 커넥터", en: "Data transfer board and connectors on the gantry rotor" } }
+    ],
+    title: {
+      ko: "갠트리 데이터 전송(DAS) 통신 에러 — 커넥터·전송부 점검",
+      en: "Gantry Data Transfer (DAS) Communication Error — Connector & Transfer Board Checks"
+    },
+    q: {
+      ko: "스캔 중 데이터 전송부 통신 에러가 뜨고 raw data가 보정되었다고 합니다. 그냥 써도 될까요?",
+      en: "During a scan we get a data transfer unit communication error saying raw data was corrected. Can we keep scanning?"
+    },
+    a: {
+      ko: "갠트리 회전부와 콘솔 사이 데이터 전송 경로(커넥터·케이블·전송 보드)에 접촉 불량이나 노이즈가 생기면 이 에러가 납니다. 자동 보정으로 촬영이 이어지더라도 반복되면 전송부를 점검해야 합니다.",
+      en: "The error appears when the data path between the rotating gantry and the console (connectors, cables, transfer board) loses contact or picks up noise. Even if correction lets the scan continue, a repeating error means the transfer section needs checking."
+    },
+    points: {
+      ko: [
+        "에러 코드와 dev 값을 함께 기록해 두면 발생 위치(전송 보드·채널)를 좁힐 수 있습니다.",
+        "회전부 전송 보드의 커넥터 체결과 케이블 눌림·꺾임, 차폐 상태를 확인합니다.",
+        "갠트리 내부 먼지와 냉각 상태를 점검합니다. 접촉부 산화나 진동에 의한 순간 단선이 반복 원인이 되기도 합니다.",
+        "같은 코드가 반복되면 케이블·보드를 교체 전후로 비교 시험해 원인을 확정합니다."
+      ],
+      en: [
+        "Record the error code together with the dev value — it narrows the location (transfer board, channel).",
+        "Check connector seating on the rotor transfer board, and whether cables are pinched, kinked or poorly shielded.",
+        "Check dust and cooling inside the gantry; oxide on contacts and vibration-induced intermittent opens are common repeat causes.",
+        "If the same code repeats, confirm the cause with a before-and-after test of the cable or board."
+      ]
+    },
+    note: {
+      ko: "통신 에러는 촬영 중 데이터 손실로 이어질 수 있으므로, 반복되면 촬영을 멈추고 점검받으시길 권합니다.",
+      en: "Communication errors can lead to data loss mid-scan, so if they repeat, stop scanning and have the system inspected."
+    }
+  },
+  {
+    id: "2026-11-05-ct-image-ring-artifact",
+    tag: { ko: "현장 수리 사례", en: "Field Repair" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    photos: [
+      { src: "assets/cases/case_07_ring.jpg", alt: { ko: "동심원 모양 링 아티팩트가 나타난 CT 영상", en: "CT image showing concentric ring artifacts" } },
+      { src: "assets/cases/case_07_scan.jpg", alt: { ko: "점검 후 촬영한 CT 영상 화면", en: "CT image screen after the check" } }
+    ],
+    title: {
+      ko: "영상 링(Ring) 아티팩트 — 캘리브레이션·디텍터·QV 점검",
+      en: "Image Ring Artifact — Calibration, Detector and QV Checks"
+    },
+    q: {
+      ko: "영상에 동심원 모양 링이 보입니다. 디텍터를 바로 교체해야 하나요?",
+      en: "Concentric rings appear in the images — does the detector need replacing right away?"
+    },
+    a: {
+      ko: "링은 디텍터 채널 편차, 캘리브레이션 불균형, 튜브 출력 불안정에서 자주 나타납니다. 채널 수치가 정상 범위라면 부품 교체 없이 캘리브레이션과 QV(품질검사) 재수행으로 해결되는 경우가 많습니다.",
+      en: "Rings usually come from detector channel variation, unbalanced calibration or unstable tube output. When the channel values are within range, recalibration and a repeat QV often clear it without replacing parts."
+    },
+    points: {
+      ko: [
+        "채널·Raw 데이터 수치와 링이 나타나는 위치를 먼저 확인합니다. 수치가 정상인데 링이 보이면 캘리브레이션·QV 재수행으로 개선되는지 봅니다.",
+        "튜브 출력과 kV/mA 안정성, 워밍업 상태를 확인합니다. 출력이 흔들리면 링이 반복될 수 있습니다.",
+        "디텍터 온도·습도와 검사실 환경을 확인합니다. 온도가 안정되지 않으면 캘리브레이션 결과도 흔들립니다.",
+        "재수행 후에도 특정 채널에 고정된 링이 남으면 디텍터와 전송부 점검을 진행합니다."
+      ],
+      en: [
+        "Check the channel and raw data values and where the rings appear. If the values are normal, test whether recalibration and a repeat QV improve the image.",
+        "Check tube output, kV/mA stability and warm-up state; unstable output can bring the rings back.",
+        "Check detector temperature and humidity and the room environment; an unsettled temperature makes calibration results drift.",
+        "If a ring stays fixed on one channel after recalibration, inspect the detector and the data transfer path."
+      ]
+    },
+    note: {
+      ko: "캘리브레이션·QV 기준과 판정 범위는 모델·디텍터 종류에 따라 다르므로 제조사 기준으로 확인해야 합니다.",
+      en: "Calibration and QV criteria differ by model and detector type, so confirm them against the manufacturer's standard."
+    }
+  },
+  {
+    id: "2026-10-23-ct-image-data-version-mismatch",
+    tag: { ko: "현장 점검 사례", en: "Field Case" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    photos: [
+      { src: "assets/cases/case_04_image_version.jpg", alt: { ko: "이미지 데이터 버전 불일치 경고 화면", en: "Image data version mismatch warning screen" } }
+    ],
+    title: {
+      ko: "소프트웨어 업데이트 후 '이미지 데이터 버전 불일치' — 버전업과 재기동",
+      en: "'Image Data Version Mismatch' After a Software Update — Version-Up and Restart"
+    },
+    q: {
+      ko: "업데이트 후 'Image data version is not same as software version' 메시지가 뜹니다.",
+      en: "After the update, 'Image data version is not same as software version' appears."
+    },
+    a: {
+      ko: "소프트웨어와 이미지 데이터(DB) 버전이 맞지 않을 때 나오는 경고입니다. 안내에 따라 이미지 데이터 버전업을 진행하고, 재기동 후 정상 기동과 촬영·전송까지 확인합니다.",
+      en: "This warning appears when the software and the image data (DB) versions do not match. Run the image data version-up as prompted, then confirm normal start-up, scanning and transfer after the restart."
+    },
+    points: {
+      ko: [
+        "작업 전 현재 소프트웨어·이미지 데이터 버전을 기록하고 백업 절차를 확인합니다.",
+        "버전업 중 전원이 끊기지 않도록 하고, 완료 후 재기동해 같은 경고가 반복되지 않는지 확인합니다.",
+        "버전업 후 영상 표시·전송·저장 상태와 디스크 여유 공간을 함께 점검합니다."
+      ],
+      en: [
+        "Before starting, record the current software and image data versions and confirm the backup procedure.",
+        "Keep power steady during the version-up, then restart and confirm the warning does not return.",
+        "After the update, check image display, transfer and storage together with free disk space."
+      ]
+    },
+    note: {
+      ko: "버전업 절차와 지원되는 버전 조합은 모델·릴리스마다 다르므로 제조사 릴리스 노트를 확인해야 합니다.",
+      en: "Version-up steps and supported version combinations differ by model and release, so check the manufacturer's release notes."
+    }
+  },
+  {
+    id: "2026-09-29-ct-workstation-startup-error",
+    tag: { ko: "현장 수리 사례", en: "Field Repair" },
+    system: { ko: "캐논 · 도시바 CT 워크스테이션", en: "Canon · Toshiba CT Workstation" },
+    photos: [
+      { src: "assets/cases/case_05_rsys_error.jpg", alt: { ko: "워크스테이션 기동 오류(RSYS Cannot Run) 화면", en: "Workstation start-up error screen (RSYS Cannot Run)" } },
+      { src: "assets/cases/case_05_fibre.jpg", alt: { ko: "스토리지 연결부(FibreFly)와 보드 표시등 상태", en: "Storage link (FibreFly) and board indicator status" } }
+    ],
+    title: {
+      ko: "워크스테이션 기동 오류(RSYS Cannot Run·Start-up failed) — 저장부·전원 점검",
+      en: "Workstation Start-up Error (RSYS Cannot Run / Start-up failed) — Storage & Power Checks"
+    },
+    q: {
+      ko: "전원을 켜면 'RSYS Cannot Run' 또는 'Start-up failed'가 뜨고 콘솔이 올라오지 않습니다.",
+      en: "Powering on gives 'RSYS Cannot Run' or 'Start-up failed' and the console never comes up."
+    },
+    a: {
+      ko: "기동에 필요한 저장장치·파이버 채널·전원 계통 중 하나라도 응답하지 않으면 이 화면에서 멈춥니다. 스토리지 표시등과 디스크 상태를 먼저 보면 원인 범위를 빠르게 좁힐 수 있습니다.",
+      en: "The boot stops here when any of the storage, fibre channel or power paths does not respond. Checking the storage indicators and disk status first narrows the cause quickly."
+    },
+    points: {
+      ko: [
+        "스토리지 FibreFly 표시등과 서버 슬롯 LED로 링크·디스크 인식 상태를 확인합니다.",
+        "정전·순단 이력이 있다면 UPS와 전원부, 케이블 체결을 함께 점검합니다.",
+        "재기동 후 같은 오류가 반복되면 기동 로그와 디스크 상태를 확인하고 저장장치부터 점검합니다."
+      ],
+      en: [
+        "Check link and disk recognition through the storage FibreFly indicators and the server slot LEDs.",
+        "If there was a power cut or a brownout, check the UPS, the power supply and cable seating as well.",
+        "If the same error returns after a restart, read the boot log and disk status and start from the storage."
+      ]
+    },
+    note: {
+      ko: "기동 오류는 저장장치뿐 아니라 전원·케이블 등 여러 원인이 겹칠 수 있어, 한 번에 하나씩 확인하는 것이 안전합니다.",
+      en: "Start-up errors often combine storage, power and cabling causes, so check one at a time."
+    }
+  },
+  {
+    id: "2026-09-23-ct-power-fuse-after-outage",
+    tag: { ko: "현장 수리 사례", en: "Field Repair" },
+    system: { ko: "캐논 CT (AQ 계통)", en: "Canon CT (AQ series)" },
+    photos: [
+      { src: "assets/cases/case_06_fuse.jpg", alt: { ko: "장비 전원부의 퓨즈 홀더와 정격 표시", en: "Fuse holders and ratings on the equipment power unit" } },
+      { src: "assets/cases/case_06_psu.jpg", alt: { ko: "파워서플라이 출력 단자와 결선 상태 점검", en: "Checking power supply output terminals and wiring" } }
+    ],
+    title: {
+      ko: "정전 이후 파워·퓨즈 점검 — 전원 계통 확인과 재발 방지",
+      en: "Power & Fuse Checks After an Outage — Verifying the Power Path"
+    },
+    q: {
+      ko: "정전 후 장비 전원이 들어오지 않습니다. 퓨즈만 교체하면 될까요?",
+      en: "After a power cut the system will not power up — is replacing the fuse enough?"
+    },
+    a: {
+      ko: "정전·순단 뒤에는 퓨즈 단선뿐 아니라 파워서플라이 출력 저하와 커넥터 접촉 불량이 함께 나타납니다. 같은 규격의 퓨즈로 교체한 뒤 출력 전압과 결선을 확인해야 재발을 막을 수 있습니다.",
+      en: "After an outage or a brownout, a blown fuse often comes with reduced power supply output and loose connectors. Replace the fuse with the same rating, then verify output voltages and wiring to prevent a repeat."
+    },
+    points: {
+      ko: [
+        "퓨즈 정격(예: AC250V/3A, AC250V/10A)과 단선 여부를 확인하고 반드시 같은 규격으로 교체합니다.",
+        "파워서플라이 출력 표시등과 +V/−V/PS-FG 단자 전압을 측정해 이상 유무를 확인합니다.",
+        "커넥터 체결과 라벨(ATX CN1 등)을 확인하고, 결선을 다시 꽂은 뒤에는 전압을 다시 측정합니다.",
+        "같은 퓨즈가 반복해서 단선되면 부하 측(팬·모터·보드) 이상을 먼저 점검합니다."
+      ],
+      en: [
+        "Check the fuse rating (for example AC250V/3A, AC250V/10A) and continuity, and replace only with the same rating.",
+        "Measure the power supply indicator and the +V / −V / PS-FG terminal voltages.",
+        "Check connector seating and labels (such as ATX CN1), and re-measure voltages after reconnecting.",
+        "If the same fuse blows again, inspect the load side (fan, motor, board) first."
+      ]
+    },
+    note: {
+      ko: "퓨즈 규격과 전원 측정값은 모델·구성에 따라 다르며, 임의로 용량이 큰 퓨즈를 사용하면 안 됩니다.",
+      en: "Fuse ratings and measured voltages differ by model and configuration; never fit a higher-rated fuse."
+    }
+  },
   {
     id: "2026-12-19-ct-xray-tube-kv-if",
     tag: { ko: "기술 Q&A", en: "Technical Q&A" },
@@ -1551,6 +1838,14 @@ function renderCaseQna() {
     const no = String(i + 1).padStart(2, "0");
     const pts = caseQnaPick(item.points, lang) || [];
     const note = caseQnaPick(item.note, lang);
+    const photos = Array.isArray(item.photos) ? item.photos : [];
+    const photoHtml = photos.length ? (
+      '<div class="case-photos' + (photos.length === 1 ? ' single' : '') + '">' +
+        photos.map(p => '<figure class="case-photo' + (p.wide ? ' wide' : '') + '">' +
+          '<img src="' + esc(p.src) + '" alt="' + esc(caseQnaPick(p.alt, lang) || caseQnaPick(item.title, lang)) + '" loading="lazy" decoding="async" />' +
+        '</figure>').join('') +
+      '</div>'
+    ) : '';
     return '<article class="case-card">' +
       '<div class="case-top">' +
         '<span class="case-no">CASE ' + no + '</span>' +
@@ -1558,6 +1853,7 @@ function renderCaseQna() {
         '<span class="case-system">' + esc(caseQnaPick(item.system, lang)) + '</span>' +
       '</div>' +
       '<h3>' + esc(caseQnaPick(item.title, lang)) + '</h3>' +
+      photoHtml +
       '<div class="case-q"><span class="q-mark">Q.</span>' + esc(caseQnaPick(item.q, lang)) + '</div>' +
       '<p class="case-lead">' + esc(caseQnaPick(item.a, lang)) + '</p>' +
       '<ul class="case-points">' + pts.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
