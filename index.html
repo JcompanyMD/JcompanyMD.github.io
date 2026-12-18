@@ -1431,6 +1431,41 @@ const dict = {
    ===================================================================== */
 const CASE_QNA_ITEMS = [
   {
+    id: "2026-12-19-ct-xray-tube-kv-if",
+    tag: { ko: "기술 Q&A", en: "Technical Q&A" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    title: {
+      ko: "캐논·도시바 CT X-ray 튜브(Tube) 수명 연장 및 고장 예방 — kV별 Tube IF 조정·에러 로그 점검 포인트",
+      en: "Canon / Toshiba CT X-ray Tube Life — kV-by-kV Tube IF Adjustment & Error Log Checks"
+    },
+    q: {
+      ko: "캐논·도시바 CT X-ray 튜브 수명이 걱정됩니다. 정기점검 때 어떤 항목을 봐야 하나요?",
+      en: "We are concerned about the X-ray tube life on our Canon/Toshiba CT. What should be checked during scheduled PM?"
+    },
+    a: {
+      ko: "캐논·도시바 CT X-ray 튜브의 수명은 필라멘트 소모와 타깃 마모로 결정됩니다. 80·100·120kV에서 Tube IF(필라멘트 전류)를 조정해 기준값 대비 추이를 확인하고, 에러 로그·팬/방열 상태·영상 품질을 함께 보면 튜브 열화를 초기에 잡고 교체 시점을 예측할 수 있습니다.",
+      en: "The life of a Canon/Toshiba CT X-ray tube is set by filament evaporation and target wear. Adjusting Tube IF (filament current) at 80, 100 and 120 kV and tracking it against the reference, together with the error log, fan and cooling checks and image quality, catches tube wear early and helps forecast replacement."
+    },
+    points: {
+      ko: [
+        "정기점검 때 80·100·120kV 각 조건에서 Tube IF를 조정해 기록하고, 같은 kV에서 IF가 기준값 대비 점차 올라가는지 추이를 봅니다. 같은 mA를 얻기 위해 필라멘트 전류가 계속 상승한다면 튜브 열화가 진행 중이라는 신호입니다.",
+        "Tube 관련 경고(아크·고전압 불안정·필라멘트·양극 회전)와 촬영 중 인터록 이력을 Rdd·에러 로그에서 확인합니다. 간헐적인 스캔 중단이나 재시도가 있었다면 누적 이력을 먼저 봐야 합니다.",
+        "튜브 냉각 팬·방열 핀·갠트리 필터의 먼지를 제거하고 검사실 온도·환기 상태를 확인합니다. 먼지와 과열은 냉각 효율을 떨어뜨려 튜브 수명을 앞당깁니다.",
+        "Cal 후 영상 상태를 확인합니다. 노이즈 증가, 링 아티팩트, CT number 편차가 보이면 튜브 출력이 불안정해진 초기 신호일 수 있습니다."
+      ],
+      en: [
+        "At each PM, adjust and record Tube IF at 80, 100 and 120 kV, and watch whether IF rises over time against the reference at the same kV. A filament current that keeps climbing to reach the same mA is a sign of ongoing tube wear.",
+        "Review Tube-related warnings — arcing, HV instability, filament and anode rotation — and scan interlock history in the Rdd and error log. If scans have intermittently stopped or been retried, check the accumulated history first.",
+        "Clean the tube cooling fan, heat-sink fins and gantry filters, and check room temperature and ventilation. Dust and overheating cut cooling efficiency and shorten tube life.",
+        "After Cal, check the images for increased noise, ring artifacts and CT number drift. When tube output turns unstable, these are often the first signs."
+      ]
+    },
+    note: {
+      ko: "Tube IF 기준값과 허용 범위, 교체 판단 시점은 모델·튜브 종류·촬영 프로토콜마다 다르므로 제조사 매뉴얼과 서비스 기준으로 확인해야 합니다. 스캔 전 예열(Warm-up) 절차를 매일 지키고 불필요한 고부하 촬영을 줄이는 것도 수명 관리에 도움이 됩니다.",
+      en: "Tube IF references, tolerance ranges and replacement thresholds differ by model, tube type and scan protocol, so confirm them with the manufacturer's manual and service criteria. Running the daily warm-up procedure and limiting unnecessary high-load scans also helps tube life."
+    }
+  },
+  {
     id: "2026-12-16-ct-gantry-noise",
     tag: { ko: "점검 사례", en: "Field Case" },
     system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
