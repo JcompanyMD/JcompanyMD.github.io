@@ -105,6 +105,14 @@
   .nav-report:hover { background: #dcfce7; }
   .nav-report:active { transform: scale(0.98); }
   .nav-report .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .topnav { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-shrink: 0; }
+  .topnav .nav-report { margin-left: 0; }
+  .nav-dir {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+    box-shadow: 0 4px 12px rgba(21, 128, 61, 0.22);
+  }
+  .nav-dir:hover { background: var(--accent-strong); }
+  .nav-dir .dot { background: #fff; }
   .lang-switch { margin-left: 8px; flex-shrink: 0; }
   @media (max-width: 560px) {
     .nav-report span.long { display: none; }
@@ -999,6 +1007,87 @@
     font-weight: 700;
     font-size: 0.82rem;
   }
+
+  /* Directory Banner */
+  main > section.dir-banner,
+  main > section.dir-banner:nth-of-type(even) {
+    background: linear-gradient(135deg, #166534 0%, #15803d 56%, #16a34a 100%);
+    border: 0;
+    color: #ffffff;
+    box-shadow: 0 12px 28px rgba(21, 128, 61, 0.22);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .dir-banner .dir-kicker {
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: #bbf7d0;
+    margin-bottom: 6px;
+  }
+  .dir-banner h2 {
+    margin: 0 0 8px;
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .dir-banner p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #dcfce7;
+    max-width: 660px;
+    word-break: keep-all;
+  }
+  .dir-banner p b { color: #ffffff; font-weight: 800; }
+  .dir-banner .dir-actions { flex-shrink: 0; }
+  .dir-banner .btn-dir {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 22px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #166534;
+    font-weight: 800;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .dir-banner .btn-dir:hover { background: #ecfdf5; }
+  .dir-banner .btn-dir:active { transform: scale(0.98); }
+  @media (min-width: 760px) {
+    main > section.dir-banner,
+    main > section.dir-banner:nth-of-type(even) {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .dir-banner .btn-dir { width: auto; }
+  }
+
+  /* Compact header on small screens: brand + language on row 1, menu pills on row 2 */
+  @media (max-width: 720px) {
+    .topbar-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      row-gap: 8px;
+      column-gap: 10px;
+      padding: 10px 16px;
+    }
+    .brand { grid-column: 1; grid-row: 1; min-width: 0; }
+    .lang-switch { grid-column: 2; grid-row: 1; margin-left: 0; }
+    .topnav { grid-column: 1 / -1; grid-row: 2; margin-left: 0; width: 100%; gap: 8px; }
+    .topnav .nav-report { flex: 1; justify-content: center; padding: 7px 10px; font-size: 0.78rem; }
+  }
 </style>
 
 </head>
@@ -1015,9 +1104,14 @@
       </div>
       <span>제이컴퍼니MD <small style="font-weight:500;opacity:.75;font-size:.76rem;">J-Company MD</small></span>
     </div>
-    <a class="nav-report" href="report.html" title="현장 서비스 리포트 작성 · A4 인쇄 / PDF">
-      <span class="dot"></span>서비스 리포트<span class="long"> 작성</span>
-    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a class="nav-report nav-dir" href="/directory/" data-i18n="navDir" title="전국 의료기기 판매·수리 디렉토리">
+        <span class="dot"></span><span class="long">전국 </span>디렉토리
+      </a>
+      <a class="nav-report" href="report.html" title="현장 서비스 리포트 작성 · A4 인쇄 / PDF">
+        <span class="dot"></span>서비스 리포트<span class="long"> 작성</span>
+      </a>
+    </nav>
     <div class="lang-switch" role="tablist" aria-label="Language switch">
       <button class="lang-btn active" id="btn-ko" onclick="setLang('ko')">한국어</button>
       <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
@@ -1264,6 +1358,19 @@
     </div>
   </section>
 
+  <!-- DIRECTORY_BANNER_START : 전국 의료기기 판매·수리 디렉토리 링크 -->
+  <section class="dir-banner" id="directory">
+    <div class="dir-copy">
+      <div class="dir-kicker">NATIONWIDE DIRECTORY</div>
+      <h2 data-i18n="dirTitle">전국 의료기기 판매·수리 디렉토리</h2>
+      <p data-i18n="dirDesc">행정안전부 공공데이터 기준 <b>정상 영업 118,069건</b> · <b>수리업 4,338건</b> 분리 · 장비별 필터 · 무료 등록 신청 — 전국 의료기기 판매·수리 업체를 한곳에서 찾아보세요.</p>
+    </div>
+    <div class="dir-actions">
+      <a class="btn-dir" href="/directory/" data-i18n="dirBtn">디렉토리 바로가기 →</a>
+    </div>
+  </section>
+  <!-- DIRECTORY_BANNER_END -->
+
   <section class="contact-card">
     <div class="contact-info">
       <h3 data-i18n="ctTitle">CT · MRI 점검·수리·매입, 지금 바로 편하게 문의하세요</h3>
@@ -1298,6 +1405,10 @@ const dict = {
     ctaTel: "☎️ 032-552-1339 사무실",
     ctaCall: "📞 010-3937-0468 직통",
     ctaMail: "✉️ sjc0468@naver.com",
+    navDir: '<span class="dot"></span><span class="long">전국 </span>디렉토리',
+    dirTitle: "전국 의료기기 판매·수리 디렉토리",
+    dirDesc: "행정안전부 공공데이터 기준 <b>정상 영업 118,069건</b> · <b>수리업 4,338건</b> 분리 · 장비별 필터 · 무료 등록 신청 — 전국 의료기기 판매·수리 업체를 한곳에서 찾아보세요.",
+    dirBtn: "디렉토리 바로가기 →",
     s1: "CT·MRI 엔지니어 현장 경력",
     s1n: "15+ YRS",
     s2n: "3년 차",
@@ -1375,6 +1486,10 @@ const dict = {
     ctaTel: "☎️ +82 32-552-1339 Office",
     ctaCall: "📞 +82 10-3937-0468 Direct",
     ctaMail: "✉️ sjc0468@naver.com",
+    navDir: '<span class="dot"></span><span class="long">Nationwide </span>Directory',
+    dirTitle: "Nationwide Medical Device Sales & Repair Directory",
+    dirDesc: "Based on Ministry of the Interior and Safety open data — <b>118,069 active businesses</b> · <b>4,338 repair businesses</b> listed separately · filter by equipment · free registration. Find medical device sales & repair vendors nationwide in one place.",
+    dirBtn: "Open the Directory →",
     s1: "CT & MRI Field Engineering",
     s1n: "15+ YRS",
     s2n: "3rd YEAR",
