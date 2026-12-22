@@ -286,6 +286,8 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
 .savedbox{margin-top:16px;background:var(--fill);border-radius:var(--r-in);padding:14px}
 .savedbox p{font-size:13px;line-height:1.55}
 .savedbox .btn{margin-top:10px}
+.applypreview{margin-top:10px;padding:12px;border-radius:var(--r-in);background:var(--card);border:1px solid var(--fill-hi);font-size:12.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;user-select:text;-webkit-user-select:text;cursor:text}
+.applynote{margin-top:10px;font-size:11.5px;color:var(--quiet);line-height:1.55}
 .saveditem{display:flex;gap:10px;align-items:flex-start;background:var(--fill);border-radius:var(--r-in);padding:10px 12px;margin-top:8px;font-size:12.5px;line-height:1.5}
 .saveditem .si-main{flex:1;min-width:0}
 .saveditem b{font-size:13px}
@@ -416,9 +418,9 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
 
   <!-- 등록 신청 CTA -->
   <section class="cta" aria-label="업체 정보 등록">
-    <h2>내 업체 장비 정보, 무료로 등록·수정하세요</h2>
-    <p>공공데이터에 없는 장비 유형·서비스 지역을 직접 올리면 「직접 인증」 태그로 표시해 드립니다.</p>
-    <button class="btn primary wide" id="openApply" type="button"><svg class="glyph s"><use href="#g-plus"/></svg>내 업체 정보 무료 등록·수정 신청</button>
+    <h2>여기 없는 내 업체도 직접 등록·수정 신청하세요</h2>
+    <p>공공데이터에 없는 업체·장비 정보를 직접 올리면 「직접 인증」 태그로 표시해 드립니다. 대표자 검토·인허가 확인 후 디렉토리에 무료로 등재됩니다.</p>
+    <button class="btn primary wide" id="openApply" type="button"><svg class="glyph s"><use href="#g-plus"/></svg>신규 업체 등록 / 정보 수정 신청</button>
   </section>
 
   <footer class="foot">
@@ -438,25 +440,40 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
 <div class="scrim" id="applyScrim" aria-hidden="true">
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
     <div class="sheet-head">
-      <h2 id="applyTitle">내 업체 장비 정보 무료 등록·수정 신청</h2>
-      <p class="d-addr">공공데이터에 없는 장비·지역 정보를 직접 올려 「직접 인증」 태그를 받아 보세요.</p>
+      <h2 id="applyTitle">신규 업체 등록 / 정보 수정 신청</h2>
+      <p class="d-addr">공공데이터에 없는 업체·장비 정보를 직접 올려 「직접 인증」 태그를 받아 보세요. <b>대표자 검토·인허가 확인 후 디렉토리에 무료로 등재됩니다.</b></p>
       <button class="iconbtn sheet-close" type="button" data-close aria-label="닫기"><svg class="glyph"><use href="#g-x"/></svg></button>
     </div>
     <div class="sheet-body">
       <form id="applyForm" novalidate>
+        <fieldset class="f-set">
+          <legend class="f-label">신청 구분 <span class="req">*</span></legend>
+          <div class="chiprow">
+            <label class="chipcheck"><input type="radio" name="mode" value="new" checked><span class="chip">신규 업체 등록</span></label>
+            <label class="chipcheck"><input type="radio" name="mode" value="edit"><span class="chip">기존 정보 수정·장비 태그 추가</span></label>
+          </div>
+        </fieldset>
+
         <label class="f-label" for="afName">업체명 <span class="req">*</span></label>
         <input class="field" id="afName" name="name" type="text" maxlength="60" autocomplete="organization" placeholder="예) 제이컴퍼니MD">
 
-        <label class="f-label" for="afPhone">연락처 <span class="req">*</span></label>
-        <input class="field" id="afPhone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="예) 010-0000-0000">
-
         <fieldset class="f-set">
-          <legend class="f-label">업종 (복수 선택)</legend>
+          <legend class="f-label">업종 <span class="req">*</span></legend>
           <div class="chiprow">
-            <label class="chipcheck"><input type="checkbox" name="kind" value="1"><span class="chip">수리업</span></label>
-            <label class="chipcheck"><input type="checkbox" name="kind" value="2"><span class="chip">판매·임대업</span></label>
+            <label class="chipcheck"><input type="radio" name="biz" value="1"><span class="chip">수리업</span></label>
+            <label class="chipcheck"><input type="radio" name="biz" value="2"><span class="chip">판매·임대업</span></label>
+            <label class="chipcheck"><input type="radio" name="biz" value="3"><span class="chip">둘 다</span></label>
           </div>
         </fieldset>
+
+        <label class="f-label" for="afPhone">대표 전화 / 연락처 <span class="req">*</span></label>
+        <input class="field" id="afPhone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="예) 010-0000-0000 · 02-000-0000">
+
+        <label class="f-label" for="afSido">지역 (시·도) <span class="req">*</span></label>
+        <select class="field select" id="afSido" name="sido" style="width:100%"></select>
+
+        <label class="f-label" for="afAddr">주소 (선택)</label>
+        <input class="field" id="afAddr" name="addr" type="text" maxlength="120" autocomplete="street-address" placeholder="예) 서울시 노원구 공릉로41라길 4 B01호">
 
         <fieldset class="f-set">
           <legend class="f-label">취급·수리 장비 (복수 선택)</legend>
@@ -471,19 +488,27 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
           </div>
         </fieldset>
 
-        <label class="f-label" for="afSido">지역</label>
-        <select class="field select" id="afSido" name="sido" style="width:100%"></select>
-
-        <label class="f-label" for="afMemo">소개·요청 내용</label>
+        <label class="f-label" for="afMemo">상세 소개·보유 브랜드 (선택)</label>
         <textarea class="field area" id="afMemo" name="memo" maxlength="400" rows="3" placeholder="예) 캐논·도시바 CT 유지보수·수리, 중고 CT 매입·판매, 전국 출장"></textarea>
 
+        <label class="f-label" for="afContact">이메일 / 홈페이지 (선택)</label>
+        <input class="field" id="afContact" name="contact" type="text" maxlength="120" placeholder="예) hong@clinic.kr · https://example.com">
+
+        <label class="f-label" for="afRegno">보건소 신고번호 (선택)</label>
+        <input class="field" id="afRegno" name="regno" type="text" maxlength="40" placeholder="예) 제2024-00호">
+
         <p class="formerr" id="afErr" role="alert" hidden></p>
-        <button class="btn primary wide" type="submit" style="margin-top:14px"><svg class="glyph s"><use href="#g-check"/></svg>신청서 저장</button>
+        <button class="btn primary wide" type="submit" style="margin-top:14px"><svg class="glyph s"><use href="#g-check"/></svg>신청서 저장하고 미리보기</button>
+        <p class="applynote">입력한 내용은 이 기기(브라우저)에만 임시 저장되며, 「이메일로 신청서 보내기」나 「신청 내용 복사하기」로 전달하기 전에는 어디에도 전송되지 않습니다.</p>
       </form>
 
       <div class="savedbox" id="applyDone" hidden>
-        <p><b>신청서가 저장되었습니다.</b><br>지금은 시연(데모) 단계라 이 기기에만 저장되고, 서버 접수는 아직 연결되어 있지 않습니다.</p>
-        <a class="btn primary wide" id="promptSend" href="prompt:디렉토리에 내 업체 장비 정보 등록 신청서를 저장했어. 확인해서 처리해줘."><svg class="glyph s"><use href="#g-edit"/></svg>도깨비에게 신청서 보내기</a>
+        <p><b>신청서가 이 기기에 임시 저장되었습니다.</b><br>아래 내용을 확인한 뒤 이메일로 보내거나 복사해서 전달해 주세요. <b>대표자 검토·인허가 확인 후 디렉토리에 무료로 등재됩니다.</b></p>
+        <div class="applypreview" id="applyPreview" tabindex="0" aria-label="신청 내용 미리보기"></div>
+        <a class="btn primary wide" id="mailSend" href="mailto:sjc0468@naver.com"><svg class="glyph s"><use href="#g-external"/></svg>이메일로 신청서 보내기</a>
+        <button class="btn wide" id="copySend" type="button"><svg class="glyph s"><use href="#g-edit"/></svg>신청 내용 복사하기</button>
+        <a class="btn wide" id="promptSend" href="prompt:디렉토리에 업체 등록·수정 신청서를 저장했어. 확인해서 처리해줘."><svg class="glyph s"><use href="#g-edit"/></svg>Pickle 앱에서 도깨비에게 신청서 보내기</a>
+        <p class="applynote">이메일은 제이컴퍼니MD 운영자(sjc0468@naver.com) 앞으로 열립니다. 메일 앱이 열리면 그대로 보내 주세요. 「Pickle 앱에서 도깨비에게…」 버튼은 Pickle 앱 안에서 열었을 때만 동작합니다.</p>
         <button class="btn wide" id="applyAgain" type="button" style="margin-top:8px">새 신청서 쓰기</button>
       </div>
 
@@ -719,7 +744,9 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
       return '<option value="' + i + '">' + esc(s) + '</option>';
     }).join('');
     $('#sidoSel').innerHTML = opts;
-    $('#afSido').innerHTML = opts;
+    $('#afSido').innerHTML = '<option value="">시·도 선택</option>' + DATA.sidoLabels.map(function (s, i) {
+      return '<option value="' + i + '">' + esc(s) + '</option>';
+    }).join('');
   }
 
   /* ---------- filtering ---------- */
@@ -940,6 +967,9 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
 
   /* ---------- apply form ---------- */
   var APPLY_PREFIX = 'apply:';
+  var APPLY_MAIL = 'sjc0468@naver.com';
+  var MODE_LABEL = { 'new': '신규 업체 등록', 'edit': '기존 정보 수정·장비 태그 추가' };
+  var lastApplyRec = null;
   function savedApps() {
     var out = [];
     try {
@@ -960,56 +990,128 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
     var map = { ct: 'CT', mri: 'MRI', xray: 'X-ray', us: '초음파', endo: '내시경', dental: '치과', etc: '기타' };
     return (keys || []).map(function (k) { return map[k] || k; }).join(', ');
   }
+  function bizText(rec) {
+    if (rec.biz === 3) return '수리업 · 판매·임대업 둘 다';
+    if (rec.biz === 1) return '수리업';
+    if (rec.biz === 2) return '판매·임대업';
+    if (rec.kind && rec.kind.length) return rec.kind.map(function (k) { return TYPE_LABEL[k] || k; }).join(' · ');
+    return '-';
+  }
+  function applyText(rec) {
+    var lines = [];
+    lines.push('[전국 의료기기 판매·수리 디렉토리 — 업체 등록·수정 신청서]');
+    lines.push('신청 구분: ' + (MODE_LABEL[rec.mode] || MODE_LABEL['new']));
+    lines.push('업체명: ' + rec.name);
+    lines.push('업종: ' + bizText(rec));
+    lines.push('대표 전화: ' + rec.phone);
+    lines.push('지역: ' + (rec.sido || '-'));
+    if (rec.addr) lines.push('주소: ' + rec.addr);
+    if (rec.equip && rec.equip.length) lines.push('취급·수리 장비: ' + equipLabels(rec.equip));
+    if (rec.memo) lines.push('상세 소개·보유 브랜드: ' + rec.memo);
+    if (rec.contact) lines.push('이메일/홈페이지: ' + rec.contact);
+    if (rec.regno) lines.push('보건소 신고번호: ' + rec.regno);
+    lines.push('');
+    lines.push('※ 대표자 검토·인허가 확인 후 디렉토리에 무료로 등재됩니다.');
+    return lines.join('\n');
+  }
   function renderSaved() {
     var apps = savedApps();
     $('#savedWrap').hidden = apps.length === 0;
     $('#savedCount').textContent = apps.length ? apps.length + '건' : '';
     $('#savedList').innerHTML = apps.map(function (a) {
-      var kinds = (a.kind || []).map(function (k) { return TYPE_LABEL[k] || k; }).join(' · ');
       var eq = equipLabels(a.equip);
       var when = new Date(a.ts || 0);
       var w = isNaN(when.getTime()) ? '' : (when.getMonth() + 1) + '월 ' + when.getDate() + '일';
-      return '<div class="saveditem"><div class="si-main"><b>' + esc(a.name) + '</b><br>' +
-        esc(a.phone) + (a.sido ? ' · ' + esc(a.sido) : '') + (kinds ? ' · ' + esc(kinds) : '') +
+      return '<div class="saveditem"><div class="si-main"><b>' + esc(a.name) + '</b>' +
+        (a.mode ? ' <span class="muted">' + esc(MODE_LABEL[a.mode] || '') + '</span>' : '') + '<br>' +
+        esc(a.phone) + (a.sido ? ' · ' + esc(a.sido) : '') + ' · ' + esc(bizText(a)) +
         (eq ? '<br>장비: ' + esc(eq) : '') +
+        (a.addr ? '<br>' + esc(a.addr) : '') +
         (a.memo ? '<br>' + esc(a.memo) : '') +
+        (a.contact ? '<br>' + esc(a.contact) : '') +
+        (a.regno ? '<br>보건소 신고번호: ' + esc(a.regno) : '') +
         '<br><span class="muted">' + esc(w) + ' 저장</span></div>' +
         '<button class="si-del" type="button" data-del="' + esc(a._key) + '" aria-label="신청서 삭제"><svg class="glyph s"><use href="#g-trash"/></svg></button></div>';
     }).join('');
   }
   function submitApply(e) {
     e.preventDefault();
+    var err = $('#afErr');
     var name = $('#afName').value.trim();
     var phone = $('#afPhone').value.trim();
-    var err = $('#afErr');
-    if (!name || !phone) {
-      err.textContent = !name ? '업체명을 입력해 주세요.' : '연락처를 입력해 주세요.';
+    var bizEl = $('#applyForm input[name="biz"]:checked');
+    var modeEl = $('#applyForm input[name="mode"]:checked');
+    var sidoEl = $('#afSido');
+    var msg = '', focusEl = null;
+    if (!name) { msg = '업체명을 입력해 주세요.'; focusEl = $('#afName'); }
+    else if (!bizEl) { msg = '업종(수리업 / 판매·임대업 / 둘 다)을 선택해 주세요.'; focusEl = $('#applyForm input[name="biz"]'); }
+    else if (!phone) { msg = '대표 전화 / 연락처를 입력해 주세요.'; focusEl = $('#afPhone'); }
+    else if (!sidoEl.value) { msg = '지역(시·도)을 선택해 주세요.'; focusEl = sidoEl; }
+    if (msg) {
+      err.textContent = msg;
       err.hidden = false;
-      (!name ? $('#afName') : $('#afPhone')).focus();
+      if (focusEl) focusEl.focus();
       return;
     }
     err.hidden = true;
-    var kind = $$('#applyForm input[name="kind"]:checked').map(function (x) { return Number(x.value); });
+    var biz = Number(bizEl.value);
+    var kind = biz === 3 ? [1, 2] : [biz];
     var equip = $$('#applyForm input[name="equip"]:checked').map(function (x) { return x.value; });
     var ts = Date.now();
     var rec = {
-      name: name, phone: phone, kind: kind, equip: equip,
-      sido: $('#afSido').value === '-1' ? '' : $('#afSido').selectedOptions[0].textContent,
-      memo: $('#afMemo').value.trim(), ts: ts
+      v: 2,
+      mode: modeEl ? modeEl.value : 'new',
+      name: name, biz: biz, kind: kind, phone: phone,
+      sido: sidoEl.selectedOptions[0].textContent,
+      addr: $('#afAddr').value.trim(),
+      equip: equip,
+      memo: $('#afMemo').value.trim(),
+      contact: $('#afContact').value.trim(),
+      regno: $('#afRegno').value.trim(),
+      ts: ts
     };
     try {
       localStorage.setItem(APPLY_PREFIX + ts, JSON.stringify(rec));
-    } catch (ex) { toast('저장하지 못했습니다'); return; }
-    $('#applyForm').hidden = true;
-    $('#applyDone').hidden = false;
+    } catch (ex) { toast('저장하지 못했습니다 — 브라우저 저장 공간을 확인해 주세요'); return; }
+    showApplyDone(rec);
     renderSaved();
     toast('신청서를 저장했습니다');
+  }
+  function showApplyDone(rec) {
+    lastApplyRec = rec;
+    var text = applyText(rec);
+    $('#applyPreview').textContent = text;
+    var subj = '[제이컴퍼니MD 디렉토리] ' + (MODE_LABEL[rec.mode] || '업체 등록') + ' — ' + rec.name;
+    $('#mailSend').href = 'mailto:' + APPLY_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+    $('#applyForm').hidden = true;
+    $('#applyDone').hidden = false;
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (ex) { return false; }
+  }
+  function copyApplyText() {
+    var text = lastApplyRec ? applyText(lastApplyRec) : $('#applyPreview').textContent;
+    var done = function (ok) { toast(ok ? '신청 내용을 복사했습니다' : '복사가 안 되면 미리보기를 길게 눌러 선택해 복사해 주세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopy(text)); });
+    } else { done(legacyCopy(text)); }
   }
   function resetApplyForm() {
     $('#applyForm').reset();
     $('#applyForm').hidden = false;
     $('#applyDone').hidden = true;
     $('#afErr').hidden = true;
+    lastApplyRec = null;
   }
 
   /* ---------- events ---------- */
@@ -1095,6 +1197,7 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
     // apply form
     $('#applyForm').addEventListener('submit', submitApply);
     $('#applyAgain').addEventListener('click', resetApplyForm);
+    $('#copySend').addEventListener('click', copyApplyText);
     // more button auto-load
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
