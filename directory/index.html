@@ -1076,12 +1076,19 @@ ul.srclist a{color:var(--key);word-break:break-all;text-decoration:underline;tex
     renderSaved();
     toast('신청서를 저장했습니다');
   }
+  function mailtoBody(text) {
+    var max = 1500;
+    if (encodeURIComponent(text).length <= max) return text;
+    var cut = text;
+    while (cut.length > 40 && encodeURIComponent(cut).length > max - 80) cut = cut.slice(0, -20);
+    return cut + '\n…(내용이 길어 일부 생략 — 전체 내용은 「신청 내용 복사하기」로 전달해 주세요)';
+  }
   function showApplyDone(rec) {
     lastApplyRec = rec;
     var text = applyText(rec);
     $('#applyPreview').textContent = text;
     var subj = '[제이컴퍼니MD 디렉토리] ' + (MODE_LABEL[rec.mode] || '업체 등록') + ' — ' + rec.name;
-    $('#mailSend').href = 'mailto:' + APPLY_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(text);
+    $('#mailSend').href = 'mailto:' + APPLY_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(mailtoBody(text));
     $('#applyForm').hidden = true;
     $('#applyDone').hidden = false;
   }
