@@ -1568,6 +1568,41 @@ const dict = {
    ===================================================================== */
 const CASE_QNA_ITEMS = [
   {
+    id: "2026-12-25-ct-winter-humidity-ups-restart",
+    tag: { ko: "기술 Q&A", en: "Technical Q&A" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    title: {
+      ko: "겨울철 CT 장비 온습도·UPS 전원 관리와 연휴 후 재기동 체크리스트",
+      en: "Winter CT Room Humidity & UPS Power Care — Post-Holiday Restart Checklist"
+    },
+    q: {
+      ko: "한파와 연휴 동안 CT를 꺼 두었다가 다시 켤 때, 촬영실 환경과 전원·UPS는 어떻게 관리해야 하나요?",
+      en: "When a CT is shut down over a cold spell or a long holiday, how should the scan room and the power/UPS be managed before restart?"
+    },
+    a: {
+      ko: "한파·연휴철 CT 고장은 장비 자체보다 촬영실 온도 저하와 급격한 습도 변화에 따른 결로, UPS 배터리 방전에서 시작되는 경우가 많습니다. 연휴 전에는 촬영실 냉난방과 UPS 전원을 유지한 채 정상 종료하고, 연휴 후에는 실내 온·습도가 안정된 뒤 전원 투입 → 워밍업 → Calibration·QV 순서로 올리면 고전압 아크, 디텍터 불안정, 재기동 오류를 줄일 수 있습니다.",
+      en: "Around cold spells and long holidays, CT failures often start not with the equipment itself but with a drop in scan-room temperature, condensation from a sharp humidity change, and a drained UPS battery. Before the break, shut down normally while keeping the room HVAC and the UPS supply on; after it, wait until room temperature and humidity settle, then go power-on → warm-up → calibration and QV to reduce high-voltage arcing, detector instability and start-up errors."
+    },
+    points: {
+      ko: [
+        "촬영실은 제조사 매뉴얼 권장 범위(보통 온도 18~24℃, 상대습도 40~60% 수준 — 모델별 기준 확인) 안에서 안정적으로 유지합니다. 한파에 난방을 끄거나 창을 오래 열어 두면 실내 온도가 크게 떨어지고, 그 상태로 전원을 넣으면 갠트리·디텍터·보드에 결로가 생겨 아크나 영상 이상으로 이어질 수 있습니다. 연휴 중에도 냉난방을 완전히 끄지 말고 최소 온도를 지켜 주며, 히터 바람이 갠트리와 검사대에 직접 닿지 않게 합니다. 건조한 겨울에는 습도가 40% 아래로 떨어져 정전기가 생기기 쉬우므로 가습기와 배수 상태를 함께 점검합니다.",
+        "UPS 배터리는 기온이 내려가면 용량이 줄고, 방전된 채 오래 두면 수명이 크게 짧아집니다. 장비를 꺼 둘 때도 UPS 입력 차단기는 내리지 말고 상용 전원에 물려 충전 상태를 유지합니다. 정기점검 때 배터리 전압·충전 표시·경고 이력을 확인하고, 설치 후 3~5년이 지난 배터리는 예방 교체를 권합니다. 배터리 창의 부풀음·단자 산화·누액·먼지와 자가진단(Self-test) 결과, 정전 시 백업 시간이 충분한지도 확인합니다.",
+        "연휴 후 첫 가동 전에는 온·습도계와 갠트리·검사대 표면의 결로 흔적을 먼저 봅니다. 실내 온도가 권장 범위 아래라면 바로 전원을 넣지 말고 냉난방으로 범위까지 올린 뒤 1~2시간 이상 안정시킨 다음 전원을 넣습니다. 전원은 매뉴얼 순서대로 배전반 차단기 → UPS → 갠트리·콘솔·워크스테이션 순으로 올리고, 기동 중 에러·인터록 메시지와 파워 표시등·퓨즈 상태를 확인합니다.",
+        "전원이 올라오면 예열(Warm-up)을 평소보다 충분히 하고, 갠트리 회전 소리·진동과 테이블 이동을 확인한 뒤 Calibration(또는 일일 Cal)과 QV를 다시 수행합니다. 팬텀 영상에서 CT number·노이즈·링 아티팩트·밝기 편차를 확인해 기준을 벗어나면 환자를 받기 전에 점검을 먼저 합니다. 첫 촬영은 가벼운 프로토콜로 시작해 튜브와 디텍터가 안정된 뒤 정상 촬영으로 넘어갑니다."
+      ],
+      en: [
+        "Keep the scan room stable within the manufacturer's recommended range (typically about 18–24 °C and 40–60% RH — confirm per model). If heating is switched off in a cold spell or a window is left open for long, the room temperature drops sharply, and powering on in that state can form condensation on the gantry, detector and boards, leading to arcing or image faults. Over a holiday do not turn the HVAC off completely — keep a minimum temperature — and do not let heater air blow directly onto the gantry or the table. Dry winter air pushes humidity below 40% and invites static, so check the humidifier and drain condition as well.",
+        "UPS battery capacity falls as temperature drops, and a battery left discharged loses life quickly. Even with the CT off, do not open the UPS input breaker — keep it on mains so the battery stays charged. At PM, check battery voltage, charge indicators and warning history, and consider preventive replacement for batteries 3–5 years old. Also check the battery window for swelling, terminal corrosion, leakage or dust, the self-test result, and whether backup time on a power cut is sufficient.",
+        "Before the first run after a holiday, check the thermo-hygrometer and look for condensation marks on the gantry and table. If the room is below the recommended range, do not power on yet: bring it up with the HVAC, let it settle for at least one to two hours, then power on. Switch on in the manual's order — panel breaker → UPS → gantry, console and workstation — and watch for error or interlock messages and the power indicators and fuses during boot.",
+        "Once powered, warm up the tube longer than usual, check gantry rotation noise and vibration and table movement, then rerun Calibration (or the daily Cal) and QV. On the phantom images, check CT number, noise, ring artifacts and uniformity; if values fall outside the criteria, inspect before taking patients. Start the first scan with a light protocol and move to normal scanning once the tube and detector have settled."
+      ]
+    },
+    note: {
+      ko: "적정 온·습도 범위와 결로 확인, 전원 투입·Calibration 기준은 모델과 설치 환경마다 다르므로 제조사 매뉴얼과 서비스 기준으로 확인해야 합니다. 연휴 후 평소와 다른 소리·에러·영상이 나타나면 무리하게 가동하지 말고 먼저 점검받으시길 권합니다.",
+      en: "Recommended temperature and humidity, condensation checks and power-on and calibration criteria differ by model and site, so confirm them with the manufacturer's manual and service criteria. If a holiday restart brings unusual noise, errors or images, do not keep scanning — have the unit inspected first."
+    }
+  },
+  {
     id: "2026-12-11-ct-table-slide-error",
     tag: { ko: "현장 수리 사례", en: "Field Repair" },
     system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
