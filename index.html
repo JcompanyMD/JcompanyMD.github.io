@@ -1568,6 +1568,41 @@ const dict = {
    ===================================================================== */
 const CASE_QNA_ITEMS = [
   {
+    id: "2026-12-28-win2000-ct-console-nic-ip-conflict-mac",
+    tag: { ko: "기술 Q&A", en: "Technical Q&A" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    title: {
+      ko: "구형 CT 콘솔(Windows 2000) 랜카드 교체·IP 충돌 대응과 라이선스 MAC 유지 포인트",
+      en: "Legacy Windows 2000 CT Console NIC Replacement — IP Conflict Cleanup & MAC License Care"
+    },
+    q: {
+      ko: "구형 CT 콘솔(Windows 2000)의 내장 랜카드가 고장 나 USB 랜카드로 교체했는데, 같은 IP를 쓰는 장치가 있다는 경고가 뜹니다. 어떻게 처리해야 하나요?",
+      en: "After replacing a failed onboard NIC on a legacy Windows 2000 CT console with a USB adapter, a warning says another device already uses the same IP. How should this be handled?"
+    },
+    a: {
+      ko: "내장 랜카드가 불량이 나 USB 랜카드 등 대체 어댑터로 바꿀 때, Windows 2000이 이미 사라진 기존 어댑터를 숨겨진 장치(유령 장치)로 남겨 두고 같은 IP를 계속 잡고 있는 경우가 많습니다. 장치 관리자에서 숨겨진 기존 어댑터를 확인해 제거한 뒤 새 랜카드에 같은 IP를 설정하면 통신이 복구됩니다. 다만 MAC 주소로 라이선스를 인증하는 어댑터는 제거·비활성화하지 말고 유지해야 하며, 콘솔 간 속도/듀플렉스는 Auto Negotiation으로 맞추고 S-CON·D-CON 소프트웨어 버전도 통일하는 것이 안전합니다.",
+      en: "When a failed onboard NIC is replaced with a USB or other substitute adapter, Windows 2000 often leaves the removed adapter behind as a hidden (ghost) device that still holds the same IP. Find and remove the hidden adapter in Device Manager, then assign the same IP to the new adapter and communication returns. However, an adapter used for MAC-based license authorization must be kept rather than removed or disabled, speed/duplex between consoles should stay on Auto Negotiation, and S-CON/D-CON software versions should be kept matched."
+    },
+    points: {
+      ko: [
+        "새 USB 랜카드에 기존 콘솔 IP를 입력했을 때 '이 주소는 숨겨진 어댑터(예: Intel PRO/1000 등 내장 랜카드)에 이미 할당되어 있다'는 TCP/IP 경고가 뜨면 먼저 No를 눌러 설정을 멈춥니다. 시작 → 실행에서 cmd를 입력해 명령 프롬프트를 열고(화면이 MKS KornShell이면 먼저 cmd 입력), set devmgr_show_nonpresent_devices=1 → start devmgmt.msc 순서로 실행합니다. 장치 관리자에서 보기(View) → 숨겨진 장치 표시(Show hidden devices)를 켜고 네트워크 어댑터(Network adapters)를 펼치면 반투명하게 표시되는 기존 내장 랜카드가 보입니다. 이를 우클릭 → 제거(Uninstall) → 확인(OK)으로 지운 뒤 새 USB 랜카드에 다시 IP를 설정합니다. 장치 관리자에서 다른 범주(예: Non-Plug and Play Drivers)는 잘못 건드리지 않도록 주의합니다.",
+        "MAC 주소 기반 라이선스(소프트웨어 인증 키 등)를 쓰는 장비는 라이선스가 특정 랜카드의 MAC 주소에 묶여 있을 수 있습니다. 이 어댑터를 제거하거나 비활성화하면 라이선스 인증이 실패할 수 있으므로 기능이 살아 있는 한 그대로 둡니다. 랜카드 교체가 꼭 필요한 경우에는 교체 전에 MAC 주소를 기록해 두고 제조사 서비스에 재인증·재발급 절차를 확인합니다. 또한 구형 USB 랜카드는 Windows 2000 드라이버를 제공하는 칩셋(예: ASIX AX88772 계열)인지 먼저 확인해야 하며, 최신 Realtek RTL8152 계열은 Windows 2000 드라이버가 없어 인식되지 않는 경우가 있습니다.",
+        "콘솔과 갠트리·호스트 사이의 통신 속도와 듀플렉스는 양쪽 모두 Auto Negotiation(자동 협상) 기본값으로 두는 것이 원칙입니다. 한쪽만 또는 양쪽을 임의로 100Mbps Full 등으로 고정하면 상대 포트 설정과 어긋나 링크가 올라오지 않거나, 부팅 시 통신 불일치·전송 속도 저하·간헐적 끊김이 생길 수 있습니다. 랜카드 교체 후에는 양쪽 설정이 Auto인지 확인하고, 링크 표시등과 ping(콘솔·상대 장비 IP)으로 패킷 손실이 없는지 확인한 뒤 테스트 스캔까지 진행합니다.",
+        "S-CON·D-CON 등 콘솔 소프트웨어는 Major 버전을 맞춰 운영하는 것이 원칙입니다. 콘솔 PC를 교체하거나 하드를 옮길 때는 기존 하드를 포맷하기 전에 통째로 이미지 백업(복제)을 떠 두고, 컴퓨터 이름·IP·서브넷·게이트웨이·hosts 파일, MAC 기반 라이선스 어댑터 정보, S-CON/D-CON 버전과 설정, Calibration·환자 데이터 백업 여부를 체크리스트로 확인합니다. 백업본이 정상 부팅되는지 확인한 뒤에 교체 작업을 진행하면 예기치 못한 라이선스·버전 오류를 줄일 수 있습니다."
+      ],
+      en: [
+        "If, when you enter the console's existing IP on the new USB adapter, TCP/IP warns that the address is already assigned to a hidden adapter (for example the onboard Intel PRO/1000), click No first to stop. Open the command prompt from Start → Run with cmd (if the screen shows MKS KornShell, type cmd first), then run set devmgr_show_nonpresent_devices=1 followed by start devmgmt.msc. In Device Manager turn on View → Show hidden devices, expand Network adapters, and find the semi-transparent onboard adapter; right-click → Uninstall → OK to remove it, then assign the IP to the new USB adapter again. Take care not to open or remove items in other categories such as Non-Plug and Play Drivers.",
+        "On units using MAC-based licensing (software authorization keys and similar), the license may be tied to the MAC address of a specific adapter. Removing or disabling that adapter can make license authorization fail, so leave it in place as long as it works. If the adapter must be replaced, record its MAC address beforehand and confirm the re-authorization or re-issue procedure with the manufacturer's service. Also check first that a legacy USB adapter uses a chipset with a Windows 2000 driver (for example the ASIX AX88772 family); current Realtek RTL8152 adapters have no Windows 2000 driver and may not be recognized.",
+        "Keep speed and duplex between the console and the gantry/host on Auto Negotiation on both sides. Forcing 100 Mbps full duplex on one side or both can clash with the far-end port setting, and the link may fail to come up or the unit may hit a communication mismatch at boot, slow transfers or intermittent drops. After a NIC replacement, confirm both ends are on Auto, check the link LEDs and run ping to the console and peer IP for zero packet loss, then perform a test scan.",
+        "Keep console software such as S-CON and D-CON on a matched major version. Before replacing a console PC or moving its drive, take a full image (clone) backup of the existing drive before formatting, and work through a checklist: computer name, IP, subnet mask, gateway and hosts file, the MAC-bound license adapter details, S-CON/D-CON versions and settings, and whether calibration and patient data are backed up. Verifying that the backup boots properly before the swap reduces unexpected license and version errors."
+      ]
+    },
+    note: {
+      ko: "숨겨진 장치 제거·랜카드 교체·드라이버 설치는 라이선스와 시스템 설정에 영향을 줄 수 있으므로, 작업 전 구성 백업과 제조사 서비스 매뉴얼·엔지니어 안내를 먼저 확인하시길 권합니다. 콘솔에서 낯선 장치 이름이나 오류가 보이면 임의로 지우지 말고 먼저 점검받으세요.",
+      en: "Removing hidden devices, replacing a NIC and installing drivers can affect licensing and system settings, so back up the configuration first and follow the manufacturer's service manual and engineer guidance. If an unfamiliar device name or error appears on the console, do not delete it at random — have it inspected first."
+    }
+  },
+  {
     id: "2026-12-25-ct-winter-humidity-ups-restart",
     tag: { ko: "기술 Q&A", en: "Technical Q&A" },
     system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
