@@ -1568,6 +1568,41 @@ const dict = {
    ===================================================================== */
 const CASE_QNA_ITEMS = [
   {
+    id: "2026-12-31-ct-ring-artifact-air-calibration",
+    tag: { ko: "기술 Q&A", en: "Technical Q&A" },
+    system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
+    title: {
+      ko: "CT 링 아티팩트(Ring Artifact)·영상 노이즈 발생 시 1차 점검과 Air Calibration 순서",
+      en: "CT Ring Artifact & Image Noise — First-Line Checks and Air Calibration Order"
+    },
+    q: {
+      ko: "촬영 영상에 동심원(링) 줄무늬나 미세 노이즈가 보일 때, 튜브·디텍터 고장으로 보기 전에 현장에서 먼저 확인해야 할 점검 순서는 무엇인가요?",
+      en: "When concentric ring artifacts or fine noise appear on CT images, what should be checked first on site before assuming a tube or detector failure?"
+    },
+    a: {
+      ko: "CT 링 아티팩트와 미세 노이즈는 하드웨어 고장보다 갠트리 튜브 창·디텍터 표면의 미세 오염이나 이물질, 촬영실 온·습도 변화, Air Calibration 주기 경과로 시작되는 경우가 많습니다. ① 이물질·결로 확인 → ② 워밍업 완료 후 Air Calibration 재실행 → ③ 동일 조건 팬텀(Phantom) 테스트 영상 비교 → ④ 특정 채널 반복 시 디텍터/DAS 로그 점검 순서로 확인하면 불필요한 다운타임과 오진을 줄일 수 있습니다.",
+      en: "Ring artifacts and fine noise on CT images often start from minor contamination or debris on the gantry window/detector face, room temperature or humidity shifts, or an overdue air calibration rather than a hardware failure. Following ① window/condensation check → ② warm-up and air calibration rerun → ③ phantom image comparison under identical scan settings → ④ detector/DAS log inspection if the same channel repeats helps avoid unnecessary downtime and misdiagnosis."
+    },
+    points: {
+      ko: [
+        "튜브 창·디텍터 커버·테이블 주변에 먼지·이물질·결로·조영제가 튄 자국은 없는지 먼저 확인합니다. 점검 전에는 반드시 전원이 차단된 상태인지 확인하고, 커버 표면은 마른 무진포 등 제조사가 권장하는 방식으로만 닦습니다. 촬영실 온·습도가 급격히 변하면 결로가 생겨 링·노이즈가 나타날 수 있으므로 온·습도계와 제습·가습 상태를 함께 확인합니다.",
+        "워밍업(Warm-up)이 충분히 끝나고 촬영실 온·습도가 안정된 뒤 Air Calibration을 다시 실행합니다. 캘리브레이션이 모든 kV·슬라이스 조건에서 오류 없이 일관되게 적용되는지 확인하고, 조건이 일부만 통과하거나 실패한 항목이 있으면 결과를 기록해 둡니다.",
+        "동일 조건(kV, mA, slice thickness, kernel, FOV)으로 물 팬텀(Water Phantom) 테스트 스캔을 촬영해 링의 위치·강도와 HU 값(물 기준 0 HU 부근), 노이즈 편차를 이전 기준 영상과 비교합니다. 재보정 전후를 같은 조건에서 비교하면 단순 오염·캘리브레이션 경과인지, 특정 디텍터 채널 문제인지 구분하는 데 도움이 됩니다.",
+        "Air Calibration 후에도 같은 위치에 링이 반복되면 특정 디텍터 채널(Channel) 불량이나 DAS 보드·케이블 접촉·냉각 편차 가능성을 보고, 에러 로그와 Raw Data·채널 데이터를 확보한 뒤 엔지니어 정밀 진단을 진행합니다. 임의로 커버를 열거나 캘리브레이션 파라미터를 바꾸지 말고, 확보한 자료를 제조사 서비스나 담당 엔지니어에게 전달합니다."
+      ],
+      en: [
+        "First check the tube window, detector cover and table area for dust, debris, condensation or contrast-media splatter. Before inspecting, confirm the power is off, and clean covers only with a dry lint-free cloth or another method the manufacturer recommends. Rapid shifts in room temperature or humidity can cause condensation and ring or noise artifacts, so check the thermo-hygrometer and dehumidifier/humidifier condition at the same time.",
+        "Once warm-up has fully completed and room temperature and humidity are stable, rerun Air Calibration. Confirm that the calibration applies consistently and without errors across all kV and slice conditions, and record any items that fail or pass only partly.",
+        "Scan a water phantom under identical settings (kV, mA, slice thickness, kernel, FOV) and compare ring position and intensity, HU values (around 0 HU for water) and noise uniformity with the previous reference image. Comparing before and after recalibration under the same settings helps tell simple contamination or an overdue calibration apart from a specific detector-channel problem.",
+        "If the same ring recurs in the same position after Air Calibration, consider a faulty detector channel, DAS board or cable contact, or a cooling variation; collect error logs and raw/channel data, then proceed to an engineer's precision diagnosis. Do not open covers or change calibration parameters at random — hand the collected data to the manufacturer's service or the responsible engineer."
+      ]
+    },
+    note: {
+      ko: "내부 커버 개방·디텍터/DAS 점검·캘리브레이션 파라미터 변경은 영상 품질과 안전에 영향을 줄 수 있으므로 제조사 서비스 매뉴얼과 담당 엔지니어 안내에 따라 진행하시길 권합니다.",
+      en: "Opening internal covers, inspecting detector/DAS assemblies, and changing calibration parameters can affect image quality and safety; follow the manufacturer's service manual and engineer guidance."
+    }
+  },
+  {
     id: "2026-12-28-win2000-ct-console-nic-ip-conflict-mac",
     tag: { ko: "기술 Q&A", en: "Technical Q&A" },
     system: { ko: "캐논 · 도시바 CT", en: "Canon · Toshiba CT" },
