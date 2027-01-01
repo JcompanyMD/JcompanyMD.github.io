@@ -386,7 +386,7 @@
         <div class="panel-head"><span class="num">1</span> 기본 정보</div>
         <div class="panel-body">
           <label class="field"><span class="lbl">병원명</span>
-            <input class="inp" id="f-hospital" type="text" placeholder="예: 마디세상병원" />
+            <input class="inp" id="f-hospital" type="text" placeholder="예: ○○병원" />
           </label>
           <div class="grid2">
             <label class="field"><span class="lbl">MODEL</span>
@@ -1101,7 +1101,7 @@ function fillPM() {
   showToast("정기점검 기본문구를 넣었습니다 — 필요 없는 항목은 지우세요");
 }
 function fillSample() {
-  S.hospital = "마디세상병원";
+  S.hospital = "○○병원";
   S.model = "Aquilion Lightning";
   S.sn = "2MB1234567";
   S.jcode = "유지보수";
@@ -1118,7 +1118,7 @@ function fillSample() {
   S.priceParts = ""; S.priceLabor = ""; S.priceEtc = "";
   S.request = ""; S.customerName = "";
   syncForm(); save();
-  showToast("마디세상병원 12월 정기점검 예시를 채웠습니다");
+  showToast("○○병원 12월 정기점검 예시를 채웠습니다");
 }
 
 /* ---------- 토스트 ---------- */
